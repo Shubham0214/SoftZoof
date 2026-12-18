@@ -33,9 +33,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname, ".."),
     resolveAlias: {
-      zod: "./frontend/node_modules/zod",
-      "@supabase/ssr": "./frontend/node_modules/@supabase/ssr",
-      "@supabase/supabase-js": "./frontend/node_modules/@supabase/supabase-js",
+      zod: "./node_modules/zod",
+      "@supabase/ssr": "./node_modules/@supabase/ssr",
+      "@supabase/supabase-js": "./node_modules/@supabase/supabase-js",
     },
     rules: {
       "*.css": {
