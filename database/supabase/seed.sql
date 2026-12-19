@@ -154,7 +154,7 @@ ON CONFLICT (slug) DO NOTHING;
 -- 6. Initial 4 Portfolio Projects (Honest status & zero fabricated metrics)
 INSERT INTO public.projects (
   title, slug, tagline, short_description, industry, project_type, status,
-  is_published, is_featured, sort_order, overview, problem, objectives, solution,
+  is_published, is_featured, sort_order, live_url, overview, problem, objectives, solution,
   research, ux_ui, architecture, features, challenges, solutions_implemented,
   team_contributions, verified_outcomes
 ) VALUES
@@ -165,8 +165,9 @@ INSERT INTO public.projects (
   'A dual-sided salon booking platform connecting customers with verified salons, stylists, and real-time slot availability.',
   'Beauty & Wellness',
   'Mobile Applications',
-  'In Development',
+  'Live',
   true, true, 1,
+  'https://play.google.com/store/apps/details?id=com.lookbook.app',
   'LookBook is a digital ecosystem designed for modern salons and their clients, unifying service discovery, stylist selection, slot booking, and salon schedule management.',
   'Independent salons frequently rely on phone calls and fragmented messaging apps to manage bookings, leading to double-bookings, missed appointments, and poor discoverability for new clients.',
   'Create a fast, mobile-first booking flow for clients while giving salon owners a clear daily calendar, service catalog, and staff availability dashboard.',
@@ -189,6 +190,7 @@ INSERT INTO public.projects (
   'Web Applications',
   'Prototype',
   true, true, 2,
+  NULL,
   'DAC-HIRRING streamlines how healthcare clinics and staffing coordinators source, screen, and track medical professionals across specialized roles.',
   'Generic applicant tracking systems lack healthcare-specific credentialing fields, shift preferences, and compliance document tracking.',
   'Deliver a structured candidate CRM with fast filtering by specialty, license status, and pipeline stage.',
@@ -211,6 +213,7 @@ INSERT INTO public.projects (
   'Enterprise Software',
   'In Development',
   true, true, 3,
+  NULL,
   'An operational software suite built to unify front-desk registration, doctor consultations, pharmacy/lab coordination, and billing within a single reliable system.',
   'Many mid-sized clinics and hospitals operate with disconnected spreadsheets and legacy desktop tools, causing delays at reception and fragmented patient records.',
   'Provide a dependable, role-based web system with clear audit trails, fast patient lookup, and structured clinical handoffs.',
@@ -233,6 +236,7 @@ INSERT INTO public.projects (
   'SaaS',
   'In Development',
   true, true, 4,
+  NULL,
   'RestaurantOS brings contactless QR table ordering, live kitchen order display, and menu management together in a lightweight multi-tenant SaaS.',
   'Restaurants often pay high commission fees to third-party aggregators or struggle with clunky POS add-ons for simple dine-in QR ordering.',
   'Build a fast, zero-app-download QR ordering experience for diners paired with an instant kitchen and floor management dashboard.',
@@ -255,6 +259,7 @@ INSERT INTO public.projects (
   'Web Applications',
   'Live',
   true, true, 5,
+  NULL,
   'TypeSprint (Typing Master) is a distraction-free typing speed test and skill-building platform engineered for students, exam aspirants, and software developers.',
   'Most online typing tools are cluttered with ads, lack regional language support (such as Hindi and Urdu), and do not offer structured code-typing or difficulty modes.',
   'Deliver sub-frame keystroke responsiveness, real-time WPM and accuracy calculation, multilingual script support, and dedicated Code, Quote, Words, and Numbers modes.',

@@ -25,12 +25,20 @@ const STATUS_BADGE_MAP: Record<
 };
 
 const SCREEN_ASSET_MAP: Record<string, string> = {
-  lookbook: "/images/projects/lookbook-screen.png",
   "dac-hirring": "/images/projects/dac-hirring-screen.png",
-  "hospital-management-system":
-    "/images/projects/hospital-management-system-screen.png",
-  restaurantos: "/images/projects/restaurantos-screen.png",
   "typing-master": "/images/projects/typing-master-screen.jpg",
+};
+
+const STANDALONE_SHOWCASE_MAP: Record<string, { src: string; kind: "mobile" | "laptop" }> = {
+  lookbook: { src: "/images/projects/lookbook-real.jpg", kind: "mobile" },
+  "hospital-management-system": {
+    src: "/images/projects/hms-real.png",
+    kind: "laptop",
+  },
+  restaurantos: {
+    src: "/images/projects/restaurantos-real.png",
+    kind: "laptop",
+  },
 };
 
 export function FeaturedBusLane({ projects }: { projects: Project[] }) {
@@ -150,11 +158,15 @@ export function FeaturedBusLane({ projects }: { projects: Project[] }) {
 
       <div className="space-y-16 sm:space-y-24">
         {projects.slice(0, 5).map((project, idx) => {
+          const standalone = STANDALONE_SHOWCASE_MAP[project.slug];
           const screenSrc =
             project.cover_image_url ||
             SCREEN_ASSET_MAP[project.slug] ||
-            "/images/projects/lookbook-screen.png";
+            "/images/projects/restaurantos-screen.png";
           const techs = project.technologies ?? [];
+          const isPlayStore = Boolean(
+            project.live_url?.includes("play.google.com")
+          );
 
           return (
             <article
@@ -172,38 +184,68 @@ export function FeaturedBusLane({ projects }: { projects: Project[] }) {
               </div>
 
               <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
-                {/* LEFT SIDE: Transparent Front MSI Laptop Template + Project Screen */}
+                {/* LEFT SIDE: Real Showcase Image (Mobile/Laptop) or Transparent Front MSI Laptop Template */}
                 <div data-bus-laptop className="lg:col-span-6 lg:pr-6 will-change-transform">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="group relative mx-auto block aspect-[1353/949] w-full max-w-[540px]"
-                  >
-                    <div
-                      className="absolute overflow-hidden bg-[#0F172A]"
-                      style={{
-                        left: "14.5%",
-                        top: "5.3%",
-                        width: "71%",
-                        height: "58%",
-                      }}
+                  {standalone ? (
+                    standalone.kind === "mobile" ? (
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="group relative mx-auto block aspect-[9/14] w-full max-w-[340px] overflow-hidden rounded-3xl border border-[#E2E5E9] bg-white shadow-xl"
+                      >
+                        <Image
+                          src={standalone.src}
+                          alt={`${project.title} mobile app showcase`}
+                          fill
+                          sizes="(max-width: 1024px) 85vw, 340px"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="group relative mx-auto block aspect-[1353/949] w-full max-w-[540px]"
+                      >
+                        <Image
+                          src={standalone.src}
+                          alt={`${project.title} laptop showcase`}
+                          fill
+                          sizes="(max-width: 1024px) 92vw, 540px"
+                          className="object-contain drop-shadow-[0_18px_28px_rgba(17,24,39,0.14)] transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </Link>
+                    )
+                  ) : (
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="group relative mx-auto block aspect-[1353/949] w-full max-w-[540px]"
                     >
-                      <Image
-                        src={screenSrc}
-                        alt={`${project.title} screen preview`}
-                        fill
-                        sizes="(max-width: 1024px) 75vw, 400px"
-                        className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
+                      <div
+                        className="absolute overflow-hidden bg-[#F8FAFC]"
+                        style={{
+                          left: "14.5%",
+                          top: "5.3%",
+                          width: "71%",
+                          height: "58%",
+                        }}
+                      >
+                        <Image
+                          src={screenSrc}
+                          alt={`${project.title} screen preview`}
+                          fill
+                          sizes="(max-width: 1024px) 75vw, 400px"
+                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </div>
 
-                    <Image
-                      src="/images/msi-front-template.png"
-                      alt={`${project.title} laptop frame`}
-                      fill
-                      sizes="(max-width: 1024px) 92vw, 540px"
-                      className="relative z-10 object-contain drop-shadow-[0_18px_28px_rgba(17,24,39,0.14)]"
-                    />
-                  </Link>
+                      <Image
+                        src="/images/msi-front-template.png"
+                        alt={`${project.title} laptop frame`}
+                        fill
+                        sizes="(max-width: 1024px) 92vw, 540px"
+                        className="relative z-10 object-contain drop-shadow-[0_18px_28px_rgba(17,24,39,0.14)]"
+                      />
+                    </Link>
+                  )}
                 </div>
 
                 {/* RIGHT SIDE: Related Project Content */}
@@ -263,7 +305,7 @@ export function FeaturedBusLane({ projects }: { projects: Project[] }) {
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <Button asChild size="sm" variant="primary" className="rounded-full px-5">
                         <Link href={`/work/${project.slug}`}>
-                          View Case Study
+                          Case Study
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
                       </Button>
@@ -274,7 +316,7 @@ export function FeaturedBusLane({ projects }: { projects: Project[] }) {
                             target="_blank"
                             rel="noopener noreferrer"
                           >
-                            Live Demo
+                            {isPlayStore ? "Google Play" : "Live Demo"}
                             <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         </Button>
