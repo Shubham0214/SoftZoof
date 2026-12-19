@@ -30,6 +30,7 @@ const SCREEN_ASSET_MAP: Record<string, string> = {
   "hospital-management-system":
     "/images/projects/hospital-management-system-screen.png",
   restaurantos: "/images/projects/restaurantos-screen.png",
+  "typing-master": "/images/projects/typing-master-screen.jpg",
 };
 
 export function FeaturedBusLane({ projects }: { projects: Project[] }) {
@@ -148,7 +149,7 @@ export function FeaturedBusLane({ projects }: { projects: Project[] }) {
       />
 
       <div className="space-y-16 sm:space-y-24">
-        {projects.slice(0, 4).map((project, idx) => {
+        {projects.slice(0, 5).map((project, idx) => {
           const screenSrc =
             project.cover_image_url ||
             SCREEN_ASSET_MAP[project.slug] ||
@@ -178,7 +179,7 @@ export function FeaturedBusLane({ projects }: { projects: Project[] }) {
                     className="group relative mx-auto block aspect-[1353/949] w-full max-w-[540px]"
                   >
                     <div
-                      className="absolute overflow-hidden bg-[#111827]"
+                      className="absolute overflow-hidden bg-[#0F172A]"
                       style={{
                         left: "14.5%",
                         top: "5.3%",
@@ -191,7 +192,7 @@ export function FeaturedBusLane({ projects }: { projects: Project[] }) {
                         alt={`${project.title} screen preview`}
                         fill
                         sizes="(max-width: 1024px) 75vw, 400px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
 

@@ -245,6 +245,28 @@ INSERT INTO public.projects (
   'Structured deterministic order state machines and lightweight polling/realtime subscriptions.',
   '[{"role":"SaaS Architecture & Full-Stack Build","area":"Multi-tenant schema, QR ordering flow, and KDS interface"}]'::jsonb,
   '["Multi-tenant menu, QR table routing, and kitchen ticket workflows implemented in active development."]'::jsonb
+),
+(
+  'TypeSprint — Typing Master',
+  'typing-master',
+  'Real-time multilingual typing speed, code practice, and accuracy platform.',
+  'A high-precision typing benchmark and practice web app supporting English, Hindi, and Urdu alongside code snippets, custom texts, and live WPM/accuracy telemetry.',
+  'EdTech & Productivity',
+  'Web Applications',
+  'Live',
+  true, true, 5,
+  'TypeSprint (Typing Master) is a distraction-free typing speed test and skill-building platform engineered for students, exam aspirants, and software developers.',
+  'Most online typing tools are cluttered with ads, lack regional language support (such as Hindi and Urdu), and do not offer structured code-typing or difficulty modes.',
+  'Deliver sub-frame keystroke responsiveness, real-time WPM and accuracy calculation, multilingual script support, and dedicated Code, Quote, Words, and Numbers modes.',
+  'Built a Next.js and TypeScript web application with zero-lag keystroke tracking, configurable durations (15s–120s), difficulty tiers, and custom practice sessions.',
+  'Evaluated common typing test friction points including cursor lag, harsh error feedback, and poor keyboard ergonomics guidance.',
+  'High-contrast dark focus mode with crisp monospace typography, live caret tracking, and minimal top-level controls.',
+  'Client-side keystroke state engine paired with Next.js App Router, TypeScript strict mode, and Supabase authentication.',
+  '["Multilingual support (English, Hindi, Urdu)","Time, Words, Quote, Code & Numbers modes","Real-time WPM & accuracy telemetry","Beginner, Intermediate & Advanced difficulty tiers","Custom text practice & virtual keyboard toggle"]'::jsonb,
+  'Maintaining accurate WPM, character-level error tracking, and smooth caret movement across both LTR and RTL scripts.',
+  'Normalized keystroke buffer comparisons per grapheme cluster and isolated directionality per language mode.',
+  '[{"role":"Product Design & Full-Stack Engineering","area":"Keystroke engine, multilingual UI, and Next.js build"}]'::jsonb,
+  '["Shipped responsive typing benchmark and multilingual practice modes in a clean, ad-free interface."]'::jsonb
 )
 ON CONFLICT (slug) DO NOTHING;
 
@@ -256,7 +278,8 @@ JOIN public.technologies t ON (
   (p.slug = 'lookbook' AND t.slug IN ('react-native', 'typescript', 'nodejs', 'postgresql', 'supabase')) OR
   (p.slug = 'dac-hirring' AND t.slug IN ('nextjs', 'typescript', 'react', 'tailwind-css', 'postgresql', 'supabase')) OR
   (p.slug = 'hospital-management-system' AND t.slug IN ('nextjs', 'typescript', 'postgresql', 'nodejs', 'docker')) OR
-  (p.slug = 'restaurantos' AND t.slug IN ('nextjs', 'typescript', 'tailwind-css', 'supabase', 'postgresql', 'vercel'))
+  (p.slug = 'restaurantos' AND t.slug IN ('nextjs', 'typescript', 'tailwind-css', 'supabase', 'postgresql', 'vercel')) OR
+  (p.slug = 'typing-master' AND t.slug IN ('nextjs', 'typescript', 'react', 'tailwind-css', 'supabase', 'vercel'))
 )
 ON CONFLICT DO NOTHING;
 

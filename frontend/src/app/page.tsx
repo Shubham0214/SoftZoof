@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   Code2,
   Cpu,
-  Database,
   Globe,
   Layers,
   PenTool,
@@ -12,7 +11,6 @@ import {
   Smartphone,
   Sparkles,
   Users,
-  Wrench,
 } from "lucide-react";
 import {
   getActiveTeamMembers,
@@ -28,6 +26,7 @@ import { Footer } from "@/components/layout/footer";
 import { HeroTextReveal, Reveal } from "@/components/motion/reveal";
 import { CodingLaptopShowcase } from "@/components/home/coding-laptop-showcase";
 import { AboutCodeShowcase } from "@/components/home/about-code-showcase";
+import { TechnologyStackGrid } from "@/components/home/technology-stack-grid";
 import { InteractiveProcessTimeline } from "@/components/home/interactive-timeline";
 import { ProjectConsultant } from "@/components/home/project-consultant";
 import { FaqAccordion } from "@/components/home/faq-accordion";
@@ -45,34 +44,6 @@ const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>>
   Sparkles,
   Code2,
 };
-
-const EXPERTISE_GROUPS = [
-  {
-    title: "Frontend",
-    icon: Layers,
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    title: "Backend",
-    icon: Server,
-    items: ["Node.js", "NestJS", "REST APIs"],
-  },
-  {
-    title: "Mobile",
-    icon: Smartphone,
-    items: ["Flutter", "React Native"],
-  },
-  {
-    title: "Database & Cloud",
-    icon: Database,
-    items: ["PostgreSQL", "Supabase", "Firebase"],
-  },
-  {
-    title: "Tools & Engineering",
-    icon: Wrench,
-    items: ["Git", "GitHub", "Docker", "CI/CD"],
-  },
-];
 
 const TICKER_ITEMS = [
   "NEXT.JS",
@@ -218,40 +189,16 @@ export default async function HomePage() {
                 03 · TECHNOLOGY STACK
               </span>
               <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
-                The technology behind better products.
+                A proven stack engineered for speed, reliability, and scale.
               </h2>
+              <p className="mt-3 max-w-2xl text-base text-[#4B5563]">
+                From modern React and Next.js interfaces to Python/Node.js APIs,
+                mobile apps, AI workflows, and cloud automation—we choose tools
+                that stay maintainable long after launch.
+              </p>
             </Reveal>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-              {EXPERTISE_GROUPS.map((group, idx) => {
-                const Icon = group.icon;
-                return (
-                  <Reveal key={group.title} delay={idx * 0.05}>
-                    <div className="flex h-full flex-col rounded-2xl border border-[#E2E5E9] bg-white p-6">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF2FF] text-[#0052CC]">
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <h3 className="font-heading text-base font-bold text-[#111827]">
-                          {group.title}
-                        </h3>
-                      </div>
-                      <ul className="mt-5 space-y-2.5">
-                        {group.items.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-center gap-2.5 font-mono text-xs text-[#4B5563]"
-                          >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#0052CC]" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
+            <TechnologyStackGrid />
           </div>
         </section>
 

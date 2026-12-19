@@ -506,6 +506,64 @@ export const FALLBACK_PROJECTS: Project[] = [
     ),
     media: [],
   },
+  {
+    id: "proj-typing-master",
+    title: "TypeSprint — Typing Master",
+    slug: "typing-master",
+    tagline: "Real-time multilingual typing speed, code practice, and accuracy platform.",
+    short_description:
+      "A high-precision typing benchmark and practice web app supporting English, Hindi, and Urdu alongside code snippets, custom texts, and live WPM/accuracy telemetry.",
+    industry: "EdTech & Productivity",
+    project_type: "Web Applications",
+    category_id: null,
+    status: "Live",
+    is_published: true,
+    is_featured: true,
+    sort_order: 5,
+    cover_image_url: null,
+    live_url: null,
+    repo_url: null,
+    overview:
+      "TypeSprint (Typing Master) is a distraction-free typing speed test and skill-building platform engineered for students, exam aspirants, and software developers.",
+    problem:
+      "Most online typing tools are cluttered with ads, lack regional language support (such as Hindi and Urdu), and do not offer structured code-typing or difficulty modes.",
+    objectives:
+      "Deliver sub-frame keystroke responsiveness, real-time WPM and accuracy calculation, multilingual script support, and dedicated Code, Quote, Words, and Numbers modes.",
+    solution:
+      "Built a Next.js and TypeScript web application with zero-lag keystroke tracking, configurable durations (15s–120s), difficulty tiers (Beginner, Intermediate, Advanced), and custom practice sessions.",
+    research:
+      "Evaluated common typing test friction points including cursor lag, harsh error feedback, and poor keyboard ergonomics guidance.",
+    ux_ui:
+      "High-contrast dark focus mode with crisp monospace typography, live caret tracking, and minimal top-level controls for Languages, Code, Custom, Practice, and Tools.",
+    architecture:
+      "Client-side keystroke state engine paired with Next.js App Router, TypeScript strict mode, and Supabase authentication for saving user progress.",
+    features: [
+      "Multilingual support (English, Hindi, Urdu)",
+      "Time, Words, Quote, Code & Numbers modes",
+      "Real-time WPM & accuracy telemetry",
+      "Beginner, Intermediate & Advanced difficulty tiers",
+      "Custom text practice & virtual keyboard toggle",
+    ],
+    challenges:
+      "Maintaining accurate WPM, character-level error tracking, and smooth caret movement across both LTR (English/Hindi) and RTL (Urdu) scripts.",
+    solutions_implemented:
+      "Normalized keystroke buffer comparisons per grapheme cluster and isolated directionality per language mode.",
+    team_contributions: [
+      { role: "Product Design & Full-Stack Engineering", area: "Keystroke engine, multilingual UI, and Next.js build" },
+    ],
+    verified_outcomes: [
+      "Shipped responsive typing benchmark and multilingual practice modes in a clean, ad-free interface.",
+    ],
+    client_name: "SoftZoof Product Venture",
+    timeline: "Live Product",
+    published_at: NOW,
+    created_at: NOW,
+    updated_at: NOW,
+    technologies: FALLBACK_TECHNOLOGIES.filter((t) =>
+      ["nextjs", "typescript", "react", "tailwind-css", "supabase", "vercel"].includes(t.slug)
+    ),
+    media: [],
+  },
 ];
 
 export const FALLBACK_ARTICLES: Article[] = [
