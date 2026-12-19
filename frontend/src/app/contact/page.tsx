@@ -24,66 +24,66 @@ export default async function ContactPage({
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F7F2]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
       {/* Reference 12. Contact: Light 2-column split with lime icon badges & clean form */}
       <Navbar theme="light" />
-      <main className="flex-1 bg-[#F7F7F2] py-16 sm:py-24">
+      <main className="flex-1 bg-[#FFFFFF] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
                   Start a Project
                 </span>
-                <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#17191A] sm:text-6xl">
-                  Get in Touch<span className="text-[#777B7B]">.</span>
+                <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#111827] sm:text-6xl">
+                  Get in Touch<span className="text-[#4B5563]">.</span>
                 </h1>
-                <p className="mt-4 text-base leading-relaxed text-[#525658] sm:text-lg">
+                <p className="mt-4 text-base leading-relaxed text-[#4B5563] sm:text-lg">
                   Have a product in mind? Share your scope, timeline, and budget
                   range in INR or USD. Our founder-led team responds within 1–2
                   business days.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#DFE1DB] bg-white p-7 space-y-5">
+              <div className="rounded-2xl border border-[#E2E5E9] bg-white p-7 space-y-5">
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C8FF48] text-[#111315]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0052CC] text-white">
                     <Mail className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#777B7B]">
+                    <p className="font-mono text-xs uppercase tracking-wider text-[#4B5563]">
                       Direct Email
                     </p>
                     <a
                       href={`mailto:${settings.contact_email}`}
-                      className="mt-1 block text-sm font-semibold text-[#17191A] hover:underline"
+                      className="mt-1 block text-sm font-semibold text-[#111827] hover:underline"
                     >
                       {settings.contact_email}
                     </a>
                   </div>
                 </div>
-                <div className="flex items-start gap-3.5 border-t border-[#EEEEEA] pt-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEEEEA] text-[#111315]">
+                <div className="flex items-start gap-3.5 border-t border-[#F4F5F7] pt-5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F5F7] text-[#111827]">
                     <Globe className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#777B7B]">
+                    <p className="font-mono text-xs uppercase tracking-wider text-[#4B5563]">
                       Location &amp; Reach
                     </p>
-                    <p className="mt-1 text-sm font-medium text-[#17191A]">
+                    <p className="mt-1 text-sm font-medium text-[#111827]">
                       {settings.location}
                     </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3.5 border-t border-[#EEEEEA] pt-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEEEEA] text-[#111315]">
+                <div className="flex items-start gap-3.5 border-t border-[#F4F5F7] pt-5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F5F7] text-[#111827]">
                     <Clock className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#777B7B]">
+                    <p className="font-mono text-xs uppercase tracking-wider text-[#4B5563]">
                       Timezone
                     </p>
-                    <p className="mt-1 text-sm font-medium text-[#17191A]">
+                    <p className="mt-1 text-sm font-medium text-[#111827]">
                       {settings.timezone}
                     </p>
                   </div>

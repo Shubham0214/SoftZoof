@@ -61,19 +61,19 @@ export default async function ProcessPage() {
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F7F2]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
       {/* Reference 9. Our Process: Light header + horizontal connected lime step timeline */}
       <Navbar theme="light" />
       <main className="flex-1">
-        <section className="border-b border-[#DFE1DB] bg-[#F7F7F2] py-16 sm:py-20">
+        <section className="border-b border-[#E2E5E9] bg-[#FFFFFF] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
               Development Workflow
             </span>
-            <h1 className="mt-3 max-w-3xl font-heading text-4xl font-bold tracking-tight text-[#17191A] sm:text-6xl">
-              Our Process<span className="text-[#777B7B]">.</span>
+            <h1 className="mt-3 max-w-3xl font-heading text-4xl font-bold tracking-tight text-[#111827] sm:text-6xl">
+              Our Process<span className="text-[#4B5563]">.</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#525658] sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
               A simple, focused workflow to turn ideas into production impact—with
               weekly staging previews and zero black boxes.
             </p>
@@ -82,18 +82,18 @@ export default async function ProcessPage() {
             <div className="relative mt-14">
               <div
                 aria-hidden="true"
-                className="absolute left-0 right-0 top-6 hidden h-0.5 bg-[#DFE1DB] md:block"
+                className="absolute left-0 right-0 top-6 hidden h-0.5 bg-[#E2E5E9] md:block"
               />
               <div className="grid gap-6 md:grid-cols-5">
                 {WORKFLOW_PHASES.map((item) => (
                   <div key={item.phase} className="relative flex flex-col items-start md:items-center md:text-center">
-                    <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#F7F7F2] bg-[#C8FF48] font-mono text-sm font-bold text-[#111315] shadow-sm">
+                    <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#FFFFFF] bg-[#0052CC] font-mono text-sm font-bold text-white shadow-sm">
                       {item.phase}
                     </div>
-                    <h2 className="mt-4 font-heading text-lg font-bold text-[#17191A]">
+                    <h2 className="mt-4 font-heading text-lg font-bold text-[#111827]">
                       {item.shortTitle}
                     </h2>
-                    <p className="mt-1 text-xs text-[#777B7B]">
+                    <p className="mt-1 text-xs text-[#4B5563]">
                       {item.title}
                     </p>
                   </div>
@@ -103,30 +103,30 @@ export default async function ProcessPage() {
           </div>
         </section>
 
-        <section className="bg-[#F7F7F2] py-16 sm:py-24">
+        <section className="bg-[#FFFFFF] py-16 sm:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
             {WORKFLOW_PHASES.map((item) => (
               <div
                 key={item.phase}
-                className="rounded-2xl border border-[#DFE1DB] bg-white p-8 sm:p-10"
+                className="rounded-2xl border border-[#E2E5E9] bg-white p-8 sm:p-10"
               >
                 <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                   <div className="max-w-2xl">
-                    <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#777B7B]">
+                    <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#4B5563]">
                       Phase {item.phase}
                     </span>
-                    <h2 className="mt-2 font-heading text-2xl font-bold text-[#17191A]">
+                    <h2 className="mt-2 font-heading text-2xl font-bold text-[#111827]">
                       {item.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#525658] sm:text-base">
+                    <p className="mt-3 text-sm leading-relaxed text-[#4B5563] sm:text-base">
                       {item.summary}
                     </p>
                   </div>
-                  <div className="shrink-0 rounded-xl border border-[#EEEEEA] bg-[#F7F7F2] p-4 md:w-64">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#777B7B]">
+                  <div className="shrink-0 rounded-xl border border-[#F4F5F7] bg-[#FFFFFF] p-4 md:w-64">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#4B5563]">
                       Key Outputs
                     </p>
-                    <ul className="mt-2.5 space-y-1.5 text-xs font-medium text-[#17191A]">
+                    <ul className="mt-2.5 space-y-1.5 text-xs font-medium text-[#111827]">
                       {item.artifacts.map((art) => (
                         <li key={art}>• {art}</li>
                       ))}

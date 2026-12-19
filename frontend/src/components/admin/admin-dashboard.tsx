@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -246,13 +247,18 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
   const totalProjectPages = Math.max(1, Math.ceil(filteredProjects.length / PAGE_SIZE));
 
   return (
-    <div className="flex min-h-screen bg-[#F7F7F2] text-[#17191A]">
+    <div className="flex min-h-screen bg-[#FFFFFF] text-[#111827]">
       {/* Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-[#272B30] bg-[#111315] p-5 text-[#F7F7F2] lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-[#1F2937] bg-[#111827] p-5 text-[#FFFFFF] lg:flex">
         <div>
-          <Link href="/" className="flex items-center px-2 font-heading text-xl font-bold tracking-tight">
-            <span>softzoof</span>
-            <span className="text-[#C8FF48]">.</span>
+          <Link href="/" className="flex items-center px-2">
+            <Image
+              src="/images/softzoof-logo-white.png"
+              alt="SoftZoof"
+              width={136}
+              height={28}
+              className="h-6 w-auto object-contain"
+            />
           </Link>
 
           <nav className="mt-8 space-y-1">
@@ -267,8 +273,8 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                   className={cn(
                     "flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer",
                     active
-                      ? "bg-[#C8FF48] text-[#111315] font-semibold"
-                      : "text-[#A4A9AD] hover:bg-[#1A1D20] hover:text-[#F7F7F2]"
+                      ? "bg-[#0052CC] text-white font-semibold"
+                      : "text-[#A4A9AD] hover:bg-[#1F2937] hover:text-[#FFFFFF]"
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -279,8 +285,8 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
           </nav>
         </div>
 
-        <div className="border-t border-[#272B30] pt-4 space-y-3">
-          <p className="truncate px-2 font-mono text-xs text-[#777B7B]">
+        <div className="border-t border-[#1F2937] pt-4 space-y-3">
+          <p className="truncate px-2 font-mono text-xs text-[#4B5563]">
             {adminEmail}
           </p>
           <Button
@@ -297,7 +303,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
 
       {/* Main content */}
       <div className="flex-1 overflow-x-hidden">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DFE1DB] bg-white px-6 py-4">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E5E9] bg-white px-6 py-4">
           <div className="flex items-center gap-3">
             <h1 className="font-heading text-xl font-bold capitalize">
               {TABS.find((t) => t.id === activeTab)?.label}
@@ -308,7 +314,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
               aria-label="Admin section"
               value={activeTab}
               onChange={(e) => handleTabChange(e.target.value as TabId)}
-              className="h-9 rounded-lg border border-[#DFE1DB] bg-white px-3 text-xs lg:hidden"
+              className="h-9 rounded-lg border border-[#E2E5E9] bg-white px-3 text-xs lg:hidden"
             >
               {TABS.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -327,7 +333,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
         <main className="p-6 lg:p-8">
           {loading ? (
             <div className="flex h-64 items-center justify-center">
-              <Loader2 className="h-6 w-6 animate-spin text-[#777B7B]" />
+              <Loader2 className="h-6 w-6 animate-spin text-[#4B5563]" />
             </div>
           ) : (
             <>
@@ -342,15 +348,15 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                   ].map((stat) => (
                     <div
                       key={stat.label}
-                      className="rounded-2xl border border-[#DFE1DB] bg-white p-6"
+                      className="rounded-2xl border border-[#E2E5E9] bg-white p-6"
                     >
-                      <p className="font-mono text-xs uppercase tracking-wider text-[#777B7B]">
+                      <p className="font-mono text-xs uppercase tracking-wider text-[#4B5563]">
                         {stat.label}
                       </p>
-                      <p className="mt-2 font-heading text-3xl font-bold text-[#17191A]">
+                      <p className="mt-2 font-heading text-3xl font-bold text-[#111827]">
                         {stat.value}
                       </p>
-                      <p className="mt-1 text-xs text-[#777B7B]">{stat.sub}</p>
+                      <p className="mt-1 text-xs text-[#4B5563]">{stat.sub}</p>
                     </div>
                   ))}
                 </div>
@@ -361,7 +367,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                 <div className="space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="relative w-full max-w-xs">
-                      <Search className="absolute left-3 top-3 h-4 w-4 text-[#777B7B]" />
+                      <Search className="absolute left-3 top-3 h-4 w-4 text-[#4B5563]" />
                       <Input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
@@ -400,7 +406,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                         const ok = await saveRecord("projects", editingProject, editingProject.id);
                         if (ok) setEditingProject(null);
                       }}
-                      className="rounded-2xl border border-[#DFE1DB] bg-white p-6 space-y-4"
+                      className="rounded-2xl border border-[#E2E5E9] bg-white p-6 space-y-4"
                     >
                       <h2 className="font-heading text-lg font-bold">
                         {editingProject.id ? `Edit ${editingProject.title}` : "Create Project"}
@@ -450,7 +456,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                                 project_type: e.target.value as Project["project_type"],
                               }))
                             }
-                            className="flex h-11 w-full rounded-xl border border-[#DFE1DB] bg-white px-3 text-sm"
+                            className="flex h-11 w-full rounded-xl border border-[#E2E5E9] bg-white px-3 text-sm"
                           >
                             {PROJECT_CATEGORIES.map((c) => (
                               <option key={c} value={c}>{c}</option>
@@ -467,7 +473,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                                 status: e.target.value as Project["status"],
                               }))
                             }
-                            className="flex h-11 w-full rounded-xl border border-[#DFE1DB] bg-white px-3 text-sm"
+                            className="flex h-11 w-full rounded-xl border border-[#E2E5E9] bg-white px-3 text-sm"
                           >
                             {PROJECT_STATUSES.map((s) => (
                               <option key={s} value={s}>{s}</option>
@@ -550,9 +556,9 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                     </form>
                   )}
 
-                  <div className="overflow-x-auto rounded-2xl border border-[#DFE1DB] bg-white">
+                  <div className="overflow-x-auto rounded-2xl border border-[#E2E5E9] bg-white">
                     <table className="w-full text-left text-sm">
-                      <thead className="border-b border-[#DFE1DB] bg-[#F7F7F2] font-mono text-xs uppercase text-[#777B7B]">
+                      <thead className="border-b border-[#E2E5E9] bg-[#FFFFFF] font-mono text-xs uppercase text-[#4B5563]">
                         <tr>
                           <th className="p-4">Title</th>
                           <th className="p-4">Category</th>
@@ -561,11 +567,11 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                           <th className="p-4 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#EEEEEA]">
+                      <tbody className="divide-y divide-[#F4F5F7]">
                         {paginatedProjects.map((project) => (
                           <tr key={project.id}>
                             <td className="p-4 font-semibold">{project.title}</td>
-                            <td className="p-4 text-[#525658]">{project.project_type}</td>
+                            <td className="p-4 text-[#4B5563]">{project.project_type}</td>
                             <td className="p-4">
                               <Badge variant="light">{project.status}</Badge>
                             </td>
@@ -626,7 +632,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                       >
                         Prev
                       </Button>
-                      <span className="font-mono text-xs text-[#777B7B]">
+                      <span className="font-mono text-xs text-[#4B5563]">
                         Page {page} of {totalProjectPages}
                       </span>
                       <Button
@@ -646,21 +652,21 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
               {activeTab === "inquiries" && (
                 <div className="space-y-4">
                   {inquiries.length === 0 ? (
-                    <div className="rounded-2xl border border-[#DFE1DB] bg-white p-10 text-center text-sm text-[#777B7B]">
+                    <div className="rounded-2xl border border-[#E2E5E9] bg-white p-10 text-center text-sm text-[#4B5563]">
                       No inquiries received yet.
                     </div>
                   ) : (
                     inquiries.map((inq) => (
                       <div
                         key={inq.id}
-                        className="rounded-2xl border border-[#DFE1DB] bg-white p-6 space-y-3"
+                        className="rounded-2xl border border-[#E2E5E9] bg-white p-6 space-y-3"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-4">
                           <div>
                             <h3 className="font-heading text-lg font-bold">
                               {inq.name} · {inq.email}
                             </h3>
-                            <p className="font-mono text-xs text-[#777B7B]">
+                            <p className="font-mono text-xs text-[#4B5563]">
                               {inq.company || "Individual"} · {inq.country} ·{" "}
                               {inq.project_type} · {inq.budget_currency}{" "}
                               {inq.budget_range} · {formatDate(inq.created_at)}
@@ -679,14 +685,14 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                                 inq.id
                               )
                             }
-                            className="h-9 rounded-lg border border-[#DFE1DB] bg-white px-3 text-xs font-medium"
+                            className="h-9 rounded-lg border border-[#E2E5E9] bg-white px-3 text-xs font-medium"
                           >
                             {INQUIRY_STATUSES.map((s) => (
                               <option key={s} value={s}>{s}</option>
                             ))}
                           </select>
                         </div>
-                        <p className="text-sm leading-relaxed text-[#525658]">
+                        <p className="text-sm leading-relaxed text-[#4B5563]">
                           {inq.description}
                         </p>
                       </div>
@@ -727,7 +733,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                         const ok = await saveRecord("team", editingMember, editingMember.id);
                         if (ok) setEditingMember(null);
                       }}
-                      className="rounded-2xl border border-[#DFE1DB] bg-white p-6 space-y-4"
+                      className="rounded-2xl border border-[#E2E5E9] bg-white p-6 space-y-4"
                     >
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div>
@@ -774,10 +780,10 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     {team.map((m) => (
-                      <div key={m.id} className="rounded-2xl border border-[#DFE1DB] bg-white p-6 flex justify-between items-start">
+                      <div key={m.id} className="rounded-2xl border border-[#E2E5E9] bg-white p-6 flex justify-between items-start">
                         <div>
                           <h3 className="font-heading font-bold">{m.name}</h3>
-                          <p className="text-xs text-[#777B7B]">{m.designation}</p>
+                          <p className="text-xs text-[#4B5563]">{m.designation}</p>
                         </div>
                         <div className="flex gap-2">
                           <Button size="sm" variant="ghost" onClick={() => setEditingMember(m)}>Edit</Button>
@@ -795,10 +801,10 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
               {activeTab === "services" && (
                 <div className="grid gap-4 md:grid-cols-2">
                   {services.map((srv) => (
-                    <div key={srv.id} className="rounded-2xl border border-[#DFE1DB] bg-white p-6 flex items-start justify-between gap-4">
+                    <div key={srv.id} className="rounded-2xl border border-[#E2E5E9] bg-white p-6 flex items-start justify-between gap-4">
                       <div>
                         <h3 className="font-heading font-bold">{srv.title}</h3>
-                        <p className="mt-1 text-xs text-[#525658]">{srv.short_description}</p>
+                        <p className="mt-1 text-xs text-[#4B5563]">{srv.short_description}</p>
                       </div>
                       <Button
                         size="sm"
@@ -830,7 +836,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                       });
                       if (ok) setNewTechName("");
                     }}
-                    className="flex flex-wrap gap-3 rounded-2xl border border-[#DFE1DB] bg-white p-5"
+                    className="flex flex-wrap gap-3 rounded-2xl border border-[#E2E5E9] bg-white p-5"
                   >
                     <Input
                       placeholder="Technology name (e.g. GraphQL)"
@@ -841,7 +847,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                     <select
                       value={newTechCategory}
                       onChange={(e) => setNewTechCategory(e.target.value as Technology["category"])}
-                      className="h-11 rounded-xl border border-[#DFE1DB] bg-white px-3 text-sm"
+                      className="h-11 rounded-xl border border-[#E2E5E9] bg-white px-3 text-sm"
                     >
                       {["frontend", "backend", "database", "cloud", "mobile", "ai", "design", "devops"].map((c) => (
                         <option key={c} value={c}>{c}</option>
@@ -852,9 +858,9 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
 
                   <div className="flex flex-wrap gap-3">
                     {technologies.map((tech) => (
-                      <div key={tech.id} className="flex items-center gap-2 rounded-xl border border-[#DFE1DB] bg-white px-4 py-2 text-sm">
+                      <div key={tech.id} className="flex items-center gap-2 rounded-xl border border-[#E2E5E9] bg-white px-4 py-2 text-sm">
                         <span className="font-medium">{tech.name}</span>
-                        <span className="font-mono text-xs text-[#777B7B]">({tech.category})</span>
+                        <span className="font-mono text-xs text-[#4B5563]">({tech.category})</span>
                         <button type="button" onClick={() => deleteRecord("technologies", tech.id)} aria-label="Delete technology">
                           <Trash2 className="h-3.5 w-3.5 text-red-500" />
                         </button>
@@ -892,7 +898,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                         const ok = await saveRecord("testimonials", editingTestimonial, editingTestimonial.id);
                         if (ok) setEditingTestimonial(null);
                       }}
-                      className="rounded-2xl border border-[#DFE1DB] bg-white p-6 space-y-4"
+                      className="rounded-2xl border border-[#E2E5E9] bg-white p-6 space-y-4"
                     >
                       <div className="grid gap-4 sm:grid-cols-3">
                         <Input placeholder="Author Name" required value={editingTestimonial.author_name ?? ""} onChange={(e) => setEditingTestimonial((t) => ({ ...t, author_name: e.target.value }))} />
@@ -908,9 +914,9 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                   )}
                   <div className="grid gap-4 md:grid-cols-2">
                     {testimonials.map((t) => (
-                      <div key={t.id} className="rounded-2xl border border-[#DFE1DB] bg-white p-6 space-y-3">
+                      <div key={t.id} className="rounded-2xl border border-[#E2E5E9] bg-white p-6 space-y-3">
                         <p className="text-sm">&ldquo;{t.quote}&rdquo;</p>
-                        <div className="flex items-center justify-between text-xs text-[#777B7B]">
+                        <div className="flex items-center justify-between text-xs text-[#4B5563]">
                           <span>{t.author_name} · {t.company}</span>
                           <Button size="sm" variant="outline" onClick={() => saveRecord("testimonials", { ...t, is_published: !t.is_published }, t.id)}>
                             {t.is_published ? "Published" : "Draft"}
@@ -950,7 +956,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                         const ok = await saveRecord("articles", editingArticle, editingArticle.id);
                         if (ok) setEditingArticle(null);
                       }}
-                      className="rounded-2xl border border-[#DFE1DB] bg-white p-6 space-y-4"
+                      className="rounded-2xl border border-[#E2E5E9] bg-white p-6 space-y-4"
                     >
                       <Input placeholder="Article Title" required value={editingArticle.title ?? ""} onChange={(e) => setEditingArticle((a) => ({ ...a, title: e.target.value, slug: a?.id ? a.slug : slugify(e.target.value) }))} />
                       <Input placeholder="Slug" required value={editingArticle.slug ?? ""} onChange={(e) => setEditingArticle((a) => ({ ...a, slug: e.target.value }))} />
@@ -964,10 +970,10 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                   )}
                   <div className="space-y-3">
                     {articles.map((art) => (
-                      <div key={art.id} className="flex items-center justify-between rounded-2xl border border-[#DFE1DB] bg-white p-5">
+                      <div key={art.id} className="flex items-center justify-between rounded-2xl border border-[#E2E5E9] bg-white p-5">
                         <div>
                           <h3 className="font-heading font-bold">{art.title}</h3>
-                          <p className="text-xs text-[#777B7B]">{art.slug}</p>
+                          <p className="text-xs text-[#4B5563]">{art.slug}</p>
                         </div>
                         <div className="flex gap-2">
                           <Button size="sm" variant="ghost" onClick={() => setEditingArticle(art)}>Edit</Button>
@@ -984,13 +990,13 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
               {/* MEDIA LIBRARY */}
               {activeTab === "media" && (
                 <div className="space-y-6">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#C8FF48] px-5 py-2.5 text-sm font-semibold text-[#111315]">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white">
                     <Upload className="h-4 w-4" /> Upload Image / Video
                     <input type="file" accept="image/*,video/*" className="hidden" onChange={handleMediaUpload} />
                   </label>
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {media.map((item) => (
-                      <div key={item.name} className="rounded-2xl border border-[#DFE1DB] bg-white p-4 space-y-2">
+                      <div key={item.name} className="rounded-2xl border border-[#E2E5E9] bg-white p-4 space-y-2">
                         <p className="truncate font-mono text-xs">{item.name}</p>
                         <div className="flex justify-between gap-2">
                           <Button
@@ -1020,7 +1026,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                     e.preventDefault();
                     await saveRecord("settings", settings);
                   }}
-                  className="max-w-2xl rounded-2xl border border-[#DFE1DB] bg-white p-6 space-y-4"
+                  className="max-w-2xl rounded-2xl border border-[#E2E5E9] bg-white p-6 space-y-4"
                 >
                   <div>
                     <Label>Studio Name</Label>

@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-[#DFE1DB] bg-white text-[#17191A]",
+        "rounded-2xl border border-[#E2E5E9] bg-white text-[#111827]",
         className
       )}
       {...props}
@@ -23,7 +23,7 @@ export function DarkCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-[#272B30] bg-[#1A1D20] text-[#F7F7F2]",
+        "rounded-2xl border border-[#1F2937] bg-[#111827] text-white",
         className
       )}
       {...props}

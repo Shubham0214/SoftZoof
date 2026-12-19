@@ -1,27 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg-dark: #111315;
-  --surface-dark: #1A1D20;
-  --accent-lime: #C8FF48;
-  --bg-light: #F7F7F2;
-  --surface-light: #EEEEEA;
-  --text-primary: #17191A;
-  --text-muted: #777B7B;
-  --border-light: #DFE1DB;
-  --border-dark: #272B30;
+  --signal-cobalt: #0052CC;
+  --deep-cobalt: #003D99;
+  --deep-graphite: #111827;
+  --muted-steel: #4B5563;
+  --hairline-slate: #E2E5E9;
+  --swiss-gray: #F4F5F7;
+  --crisp-paper: #FFFFFF;
+  --ice-blue: #EBF2FF;
 }
 
 @theme inline {
-  --color-dark-primary: #111315;
-  --color-dark-surface: #1A1D20;
-  --color-accent-lime: #C8FF48;
-  --color-light-primary: #F7F7F2;
-  --color-light-secondary: #EEEEEA;
-  --color-text-primary: #17191A;
-  --color-text-muted: #777B7B;
-  --color-border-subtle: #DFE1DB;
-  --color-border-dark: #272B30;
+  --color-signal-cobalt: #0052CC;
+  --color-deep-cobalt: #003D99;
+  --color-deep-graphite: #111827;
+  --color-muted-steel: #4B5563;
+  --color-hairline-slate: #E2E5E9;
+  --color-swiss-gray: #F4F5F7;
+  --color-crisp-paper: #FFFFFF;
+  --color-ice-blue: #EBF2FF;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -31,14 +29,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-dark);
-    color: var(--text-primary);
+    background-color: var(--crisp-paper);
+    color: var(--deep-graphite);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--bg-light);
-    color: var(--text-primary);
+    background-color: var(--crisp-paper);
+    color: var(--deep-graphite);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -50,7 +48,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #C8FF48;
+    outline: 2px solid #0052CC;
     outline-offset: 2px;
   }
 }

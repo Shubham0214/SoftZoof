@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -17,38 +18,7 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function BrandMark() {
-  return (
-    <svg
-      width="28"
-      height="28"
-      viewBox="0 0 28 28"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect
-        x="1"
-        y="1"
-        width="26"
-        height="26"
-        rx="7"
-        fill="#1A1D20"
-        stroke="#272B30"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M8.5 9.5H19.5L9.5 18.5H19.5"
-        stroke="#C8FF48"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
+export function Navbar({ theme = "light" }: { theme?: "dark" | "light" }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
@@ -67,20 +37,30 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
         "sticky top-0 z-50 w-full transition-all duration-300",
         isDark
           ? scrolled
-            ? "border-b border-[#272B30] bg-[#111315]/90 text-[#F7F7F2] backdrop-blur-xl"
-            : "border-b border-transparent bg-[#111315]/70 text-[#F7F7F2] backdrop-blur-md"
+            ? "border-b border-[#1F2937] bg-[#111827]/95 text-white backdrop-blur-xl"
+            : "border-b border-transparent bg-[#111827]/80 text-white backdrop-blur-md"
           : scrolled
-          ? "border-b border-[#DFE1DB] bg-[#F7F7F2]/92 text-[#17191A] backdrop-blur-xl"
-          : "border-b border-[#DFE1DB]/60 bg-[#F7F7F2]/85 text-[#17191A] backdrop-blur-md"
+          ? "border-b border-[#E2E5E9] bg-[#FFFFFF]/95 text-[#111827] backdrop-blur-xl shadow-xs"
+          : "border-b border-[#E2E5E9]/70 bg-[#FFFFFF]/90 text-[#111827] backdrop-blur-md"
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-heading text-lg font-bold tracking-tight focus-visible:outline-none"
+          className="flex items-center focus-visible:outline-none"
         >
-          <BrandMark />
-          <span className="tracking-wider">SOFTZOOF</span>
+          <Image
+            src={
+              isDark
+                ? "/images/softzoof-logo-white.png"
+                : "/images/softzoof-logo.png"
+            }
+            alt="SoftZoof"
+            width={146}
+            height={30}
+            priority
+            className="h-7 w-auto object-contain"
+          />
         </Link>
 
         <nav
@@ -100,11 +80,11 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
                   "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                   isDark
                     ? active
-                      ? "bg-[#1A1D20] text-[#C8FF48]"
-                      : "text-[#A4A9AD] hover:text-[#F7F7F2]"
+                      ? "bg-[#1F2937] text-[#EBF2FF]"
+                      : "text-[#D1D5DB] hover:text-white"
                     : active
-                    ? "bg-[#EEEEEA] text-[#17191A] font-semibold"
-                    : "text-[#525658] hover:text-[#17191A]"
+                    ? "bg-[#EBF2FF] text-[#0052CC] font-semibold"
+                    : "text-[#4B5563] hover:text-[#111827]"
                 )}
               >
                 {link.label}
@@ -118,7 +98,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
             asChild
             size="sm"
             variant="primary"
-            className="rounded-full bg-[#C8FF48] px-5 text-[#111315] hover:bg-[#b8f233]"
+            className="rounded-full px-5"
           >
             <Link href="/contact">
               Let&apos;s Talk
@@ -135,8 +115,8 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
           className={cn(
             "inline-flex h-10 w-10 items-center justify-center rounded-xl border lg:hidden",
             isDark
-              ? "border-[#272B30] bg-[#16191D] text-[#F7F7F2]"
-              : "border-[#DFE1DB] bg-white text-[#17191A]"
+              ? "border-[#1F2937] bg-[#1F2937] text-white"
+              : "border-[#E2E5E9] bg-white text-[#111827]"
           )}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -148,8 +128,8 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
           className={cn(
             "border-t px-4 pb-6 pt-4 lg:hidden",
             isDark
-              ? "border-[#272B30] bg-[#111315] text-[#F7F7F2]"
-              : "border-[#DFE1DB] bg-[#F7F7F2] text-[#17191A]"
+              ? "border-[#1F2937] bg-[#111827] text-white"
+              : "border-[#E2E5E9] bg-[#FFFFFF] text-[#111827]"
           )}
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
@@ -167,11 +147,11 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
                     "rounded-xl px-4 py-3 text-base font-medium transition-colors",
                     isDark
                       ? active
-                        ? "bg-[#1A1D20] text-[#C8FF48]"
-                        : "text-[#F7F7F2] hover:bg-[#1A1D20]"
+                        ? "bg-[#1F2937] text-[#EBF2FF]"
+                        : "text-white hover:bg-[#1F2937]"
                       : active
-                      ? "bg-[#EEEEEA] text-[#17191A] font-semibold"
-                      : "text-[#17191A] hover:bg-[#EEEEEA]"
+                      ? "bg-[#EBF2FF] text-[#0052CC] font-semibold"
+                      : "text-[#111827] hover:bg-[#F4F5F7]"
                   )}
                 >
                   {link.label}

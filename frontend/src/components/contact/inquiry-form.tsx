@@ -112,18 +112,18 @@ export function InquiryForm({ defaultProjectType }: { defaultProjectType?: strin
 
   if (submittedId) {
     return (
-      <div className="rounded-2xl border border-[#DFE1DB] bg-white p-8 sm:p-10">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#C8FF48] text-[#111315]">
+      <div className="rounded-2xl border border-[#E2E5E9] bg-white p-8 sm:p-10">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0052CC] text-white">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h2 className="mt-5 font-heading text-2xl font-bold text-[#17191A]">
+        <h2 className="mt-5 font-heading text-2xl font-bold text-[#111827]">
           Thank you — we&apos;ve received your inquiry.
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#525658]">
+        <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
           Our team will review your project brief and respond within 1–2
           business days.
         </p>
-        <p className="mt-4 font-mono text-xs text-[#777B7B]">
+        <p className="mt-4 font-mono text-xs text-[#4B5563]">
           Reference ID: {submittedId}
         </p>
         <Button
@@ -145,7 +145,7 @@ export function InquiryForm({ defaultProjectType }: { defaultProjectType?: strin
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-[#DFE1DB] bg-white p-6 sm:p-10 space-y-6"
+      className="rounded-2xl border border-[#E2E5E9] bg-white p-6 sm:p-10 space-y-6"
     >
       {/* Honeypot field hidden from human users */}
       <div className="hidden" aria-hidden="true">
@@ -218,7 +218,7 @@ export function InquiryForm({ defaultProjectType }: { defaultProjectType?: strin
           <select
             id="project_type"
             {...register("project_type")}
-            className="flex h-11 w-full rounded-xl border border-[#DFE1DB] bg-white px-3.5 text-sm text-[#17191A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF48]"
+            className="flex h-11 w-full rounded-xl border border-[#E2E5E9] bg-white px-3.5 text-sm text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]"
           >
             {PROJECT_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -234,7 +234,7 @@ export function InquiryForm({ defaultProjectType }: { defaultProjectType?: strin
           <select
             id="timeline"
             {...register("timeline")}
-            className="flex h-11 w-full rounded-xl border border-[#DFE1DB] bg-white px-3.5 text-sm text-[#17191A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF48]"
+            className="flex h-11 w-full rounded-xl border border-[#E2E5E9] bg-white px-3.5 text-sm text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]"
           >
             {TIMELINE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -256,8 +256,8 @@ export function InquiryForm({ defaultProjectType }: { defaultProjectType?: strin
                 onClick={() => setValue("budget_currency", curr)}
                 className={`h-11 rounded-xl border font-mono text-xs font-semibold transition-colors cursor-pointer ${
                   currency === curr
-                    ? "border-[#111315] bg-[#111315] text-[#C8FF48]"
-                    : "border-[#DFE1DB] bg-white text-[#17191A] hover:bg-[#EEEEEA]"
+                    ? "border-[#111827] bg-[#111827] text-[#0052CC]"
+                    : "border-[#E2E5E9] bg-white text-[#111827] hover:bg-[#F4F5F7]"
                 }`}
               >
                 {curr}
@@ -271,7 +271,7 @@ export function InquiryForm({ defaultProjectType }: { defaultProjectType?: strin
           <select
             id="budget_range"
             {...register("budget_range")}
-            className="flex h-11 w-full rounded-xl border border-[#DFE1DB] bg-white px-3.5 text-sm text-[#17191A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF48]"
+            className="flex h-11 w-full rounded-xl border border-[#E2E5E9] bg-white px-3.5 text-sm text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]"
           >
             {BUDGET_RANGES[currency].map((range) => (
               <option key={range} value={range}>
@@ -315,14 +315,14 @@ export function InquiryForm({ defaultProjectType }: { defaultProjectType?: strin
             {referenceUrls.map((url, idx) => (
               <li
                 key={idx}
-                className="flex items-center justify-between rounded-lg border border-[#EEEEEA] bg-[#F7F7F2] px-3 py-1.5 text-xs"
+                className="flex items-center justify-between rounded-lg border border-[#F4F5F7] bg-[#FFFFFF] px-3 py-1.5 text-xs"
               >
                 <span className="truncate">{url}</span>
                 <button
                   type="button"
                   onClick={() => removeReferenceUrl(idx)}
                   aria-label="Remove reference URL"
-                  className="text-[#777B7B] hover:text-red-600"
+                  className="text-[#4B5563] hover:text-red-600"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

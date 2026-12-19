@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowUpRight,
   Code2,
@@ -27,12 +26,12 @@ import {
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { HeroTextReveal, Reveal } from "@/components/motion/reveal";
-import { Hero3DEcosystem } from "@/components/home/hero-3d-ecosystem";
-import { About3DComposition } from "@/components/home/about-3d-wrapper";
+import { CodingLaptopShowcase } from "@/components/home/coding-laptop-showcase";
+import { AboutCodeShowcase } from "@/components/home/about-code-showcase";
 import { InteractiveProcessTimeline } from "@/components/home/interactive-timeline";
 import { ProjectConsultant } from "@/components/home/project-consultant";
 import { FaqAccordion } from "@/components/home/faq-accordion";
-import { ProjectCard } from "@/components/portfolio/project-card";
+import { FeaturedBusLane } from "@/components/portfolio/featured-bus-lane";
 import { CtaSection } from "@/components/home/cta-section";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -87,7 +86,6 @@ const TICKER_ITEMS = [
   "CLOUD",
 ];
 
-// Bento grid span classes for the 6 services
 const BENTO_SPANS = [
   "lg:col-span-7",
   "lg:col-span-5",
@@ -117,38 +115,41 @@ export default async function HomePage() {
       : TICKER_ITEMS;
 
   return (
-    <div className="flex min-h-screen flex-col">
-      {/* 01. Navigation Bar (Dark) */}
-      <Navbar theme="dark" />
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
+      {/* 01. Navigation Bar (Crisp Paper #FFFFFF) */}
+      <Navbar theme="light" />
 
       <main className="flex-1">
-        {/* 02. Hero Section (Dark #111315) */}
-        <section className="relative overflow-hidden bg-[#111315] pb-16 pt-12 text-[#F7F7F2] sm:pb-24 sm:pt-20">
+        {/* 02. Hero Section — Swiss Light Minimalist (#FFFFFF + #0052CC + #EBF2FF) */}
+        <section
+          id="hero-section"
+          className="relative overflow-hidden border-b border-[#E2E5E9] bg-[#FFFFFF] pb-16 pt-12 text-[#111827] sm:pb-24 sm:pt-20"
+        >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#1e2226_1px,transparent_1px),linear-gradient(to_bottom,#1e2226_1px,transparent_1px)] bg-[size:64px_64px] opacity-20"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#E2E5E9_1px,transparent_1px),linear-gradient(to_bottom,#E2E5E9_1px,transparent_1px)] bg-[size:64px_64px] opacity-40"
           />
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
               <div className="lg:col-span-6">
                 <HeroTextReveal>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#272B30] bg-[#1A1D20] px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#C8FF48]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#0052CC]/20 bg-[#EBF2FF] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0052CC]">
                     INDEPENDENT DIGITAL PRODUCT STUDIO
                   </span>
                 </HeroTextReveal>
 
                 <HeroTextReveal delay={0.08}>
-                  <h1 className="mt-7 font-heading text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl xl:text-[64px]">
-                    We turn <span className="text-[#C8FF48]">ideas</span> into
-                    <span className="block text-[#F7F7F2]">
+                  <h1 className="mt-7 font-heading text-4xl font-bold leading-[1.05] tracking-tight text-[#111827] sm:text-6xl xl:text-[64px]">
+                    We turn <span className="text-[#0052CC]">ideas</span> into
+                    <span className="block text-[#111827]">
                       digital experiences.
                     </span>
                   </h1>
                 </HeroTextReveal>
 
                 <HeroTextReveal delay={0.16}>
-                  <p className="mt-6 max-w-xl text-base leading-relaxed text-[#A4A9AD] sm:text-lg">
+                  <p className="mt-6 max-w-xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
                     We design and engineer websites, mobile applications, SaaS
                     platforms and intelligent digital solutions that move
                     businesses forward.
@@ -161,7 +162,7 @@ export default async function HomePage() {
                       asChild
                       size="lg"
                       variant="primary"
-                      className="rounded-full bg-[#C8FF48] px-7 text-[#111315] hover:bg-[#b8f233]"
+                      className="rounded-full px-7"
                     >
                       <Link href="/contact">
                         Start a Project
@@ -171,8 +172,8 @@ export default async function HomePage() {
                     <Button
                       asChild
                       size="lg"
-                      variant="outline-dark"
-                      className="rounded-full border-[#272B30] bg-[#1A1D20]/70 px-7 text-[#F7F7F2] hover:border-[#C8FF48]/50"
+                      variant="outline"
+                      className="rounded-full px-7"
                     >
                       <Link href="/work">Explore Our Work</Link>
                     </Button>
@@ -180,29 +181,29 @@ export default async function HomePage() {
                 </HeroTextReveal>
 
                 <HeroTextReveal delay={0.3}>
-                  <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-[#777B7B]">
+                  <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-[#4B5563]">
                     DESIGN · ENGINEERING · INNOVATION
                   </p>
                 </HeroTextReveal>
               </div>
 
               <div className="lg:col-span-6">
-                <Hero3DEcosystem />
+                <CodingLaptopShowcase />
               </div>
             </div>
           </div>
         </section>
 
-        {/* 03. Technology Stack (Light #F7F7F2) */}
-        <section className="border-b border-[#DFE1DB] bg-[#F7F7F2] py-16 sm:py-24">
-          <div className="overflow-hidden border-y border-[#DFE1DB] bg-[#EEEEEA] py-3.5">
+        {/* 03. Technology Stack (Swiss Gray #F4F5F7 + Crisp Paper cards) */}
+        <section className="border-b border-[#E2E5E9] bg-[#F4F5F7] py-16 sm:py-24">
+          <div className="overflow-hidden border-y border-[#E2E5E9] bg-[#FFFFFF] py-3.5">
             <div className="animate-marquee flex items-center gap-10">
               {[...tickerLabels, ...tickerLabels].map((label, idx) => (
                 <div
                   key={`${label}-${idx}`}
-                  className="flex shrink-0 items-center gap-3 text-[#17191A]"
+                  className="flex shrink-0 items-center gap-3 text-[#111827]"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#111315]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0052CC]" />
                   <span className="font-mono text-xs font-medium tracking-widest uppercase">
                     {label}
                   </span>
@@ -213,10 +214,10 @@ export default async function HomePage() {
 
           <div className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                 03 · TECHNOLOGY STACK
               </span>
-              <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold tracking-tight text-[#17191A] sm:text-5xl">
+              <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
                 The technology behind better products.
               </h2>
             </Reveal>
@@ -226,12 +227,12 @@ export default async function HomePage() {
                 const Icon = group.icon;
                 return (
                   <Reveal key={group.title} delay={idx * 0.05}>
-                    <div className="flex h-full flex-col rounded-2xl border border-[#DFE1DB] bg-white p-6">
+                    <div className="flex h-full flex-col rounded-2xl border border-[#E2E5E9] bg-white p-6">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#111315] text-[#C8FF48]">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF2FF] text-[#0052CC]">
                           <Icon className="h-4 w-4" />
                         </div>
-                        <h3 className="font-heading text-base font-bold text-[#17191A]">
+                        <h3 className="font-heading text-base font-bold text-[#111827]">
                           {group.title}
                         </h3>
                       </div>
@@ -239,9 +240,9 @@ export default async function HomePage() {
                         {group.items.map((item) => (
                           <li
                             key={item}
-                            className="flex items-center gap-2.5 font-mono text-xs text-[#525658]"
+                            className="flex items-center gap-2.5 font-mono text-xs text-[#4B5563]"
                           >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#111315]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#0052CC]" />
                             {item}
                           </li>
                         ))}
@@ -254,24 +255,24 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 04. Featured Projects (Light #EEEEEA) */}
-        <section className="border-b border-[#DFE1DB] bg-[#EEEEEA] py-20 sm:py-28">
+        {/* 04. Featured Projects (Crisp Paper #FFFFFF) */}
+        <section className="border-b border-[#E2E5E9] bg-[#FFFFFF] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                     04 · FEATURED PROJECTS
                   </span>
-                  <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#17191A] sm:text-5xl">
+                  <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
                     Ideas built into real products.
                   </h2>
-                  <p className="mt-3 max-w-xl text-base text-[#525658]">
+                  <p className="mt-3 max-w-xl text-base text-[#4B5563]">
                     A selection of digital products, platforms and engineering
                     solutions we&apos;ve worked on.
                   </p>
                 </div>
-                <Button asChild variant="dark" className="rounded-full">
+                <Button asChild variant="outline" className="rounded-full">
                   <Link href="/work">
                     View All Work
                     <ArrowUpRight className="h-4 w-4" />
@@ -280,26 +281,20 @@ export default async function HomePage() {
               </div>
             </Reveal>
 
-            <div className="mt-12 grid gap-8 md:grid-cols-2">
-              {projects.slice(0, 4).map((project, idx) => (
-                <Reveal key={project.id} delay={idx * 0.06}>
-                  <ProjectCard project={project} />
-                </Reveal>
-              ))}
-            </div>
+            <FeaturedBusLane projects={projects} />
           </div>
         </section>
 
-        {/* 05. Our Services — Interactive Bento Grid (Light #F7F7F2) */}
-        <section className="bg-[#F7F7F2] py-20 sm:py-28">
+        {/* 05. Our Services — Interactive Bento Grid (Swiss Gray #F4F5F7) */}
+        <section className="border-b border-[#E2E5E9] bg-[#F4F5F7] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div className="max-w-2xl">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                     05 · OUR SERVICES
                   </span>
-                  <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#17191A] sm:text-5xl">
+                  <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
                     From concept to code. We build what matters.
                   </h2>
                 </div>
@@ -323,8 +318,8 @@ export default async function HomePage() {
                       href={`/services/${service.slug}`}
                       className={`group flex h-full flex-col justify-between rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
                         isAccentTile
-                          ? "border-[#17191A] bg-[#111315] text-[#F7F7F2]"
-                          : "border-[#DFE1DB] bg-white text-[#17191A] hover:border-[#17191A]/40"
+                          ? "border-[#111827] bg-[#111827] text-white"
+                          : "border-[#E2E5E9] bg-white text-[#111827] hover:border-[#0052CC]/40"
                       }`}
                     >
                       <div>
@@ -332,13 +327,17 @@ export default async function HomePage() {
                           <div
                             className={`flex h-11 w-11 items-center justify-center rounded-xl ${
                               isAccentTile
-                                ? "bg-[#C8FF48] text-[#111315]"
-                                : "bg-[#111315] text-[#C8FF48]"
+                                ? "bg-[#0052CC] text-white"
+                                : "bg-[#EBF2FF] text-[#0052CC]"
                             }`}
                           >
                             <Icon className="h-5 w-5" />
                           </div>
-                          <span className="font-mono text-[11px] text-[#777B7B]">
+                          <span
+                            className={`font-mono text-[11px] ${
+                              isAccentTile ? "text-[#9CA3AF]" : "text-[#4B5563]"
+                            }`}
+                          >
                             0{idx + 1}
                           </span>
                         </div>
@@ -347,7 +346,7 @@ export default async function HomePage() {
                         </h3>
                         <p
                           className={`mt-2.5 text-sm leading-relaxed ${
-                            isAccentTile ? "text-[#A4A9AD]" : "text-[#525658]"
+                            isAccentTile ? "text-[#D1D5DB]" : "text-[#4B5563]"
                           }`}
                         >
                           {service.short_description}
@@ -358,8 +357,8 @@ export default async function HomePage() {
                               key={tech}
                               className={`rounded-md border px-2.5 py-0.5 font-mono text-[10px] ${
                                 isAccentTile
-                                  ? "border-[#272B30] bg-[#1A1D20] text-[#C9CDD1]"
-                                  : "border-[#DFE1DB] bg-[#F7F7F2] text-[#17191A]"
+                                  ? "border-[#374151] bg-[#1F2937] text-[#EBF2FF]"
+                                  : "border-[#E2E5E9] bg-[#F4F5F7] text-[#111827]"
                               }`}
                             >
                               {tech}
@@ -371,8 +370,8 @@ export default async function HomePage() {
                       <div
                         className={`mt-6 flex items-center justify-between border-t pt-4 text-xs font-semibold ${
                           isAccentTile
-                            ? "border-[#272B30] text-[#C8FF48]"
-                            : "border-[#EEEEEA] text-[#17191A]"
+                            ? "border-[#1F2937] text-[#93C5FD]"
+                            : "border-[#E2E5E9] text-[#0052CC]"
                         }`}
                       >
                         <span>Explore Service</span>
@@ -386,40 +385,40 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 06. Why Choose SoftZoof (Dark #111315) */}
-        <section className="bg-[#111315] py-20 text-[#F7F7F2] sm:py-28">
+        {/* 06. Why Choose SoftZoof (Deep Graphite #111827) */}
+        <section className="bg-[#111827] py-20 text-white sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-12">
               <Reveal className="lg:col-span-7 space-y-6">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#C8FF48]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#93C5FD]">
                   06 · WHY CHOOSE SOFTZOOF
                 </span>
                 <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-5xl">
                   Small team. Big ideas. Meaningful impact.
                 </h2>
-                <p className="max-w-2xl text-base leading-relaxed text-[#A4A9AD] sm:text-lg">
+                <p className="max-w-2xl text-base leading-relaxed text-[#D1D5DB] sm:text-lg">
                   SoftZoof combines founder-led engineering oversight with
                   thoughtful UI/UX design and practical business architecture—so
                   you get senior execution without agency bloat.
                 </p>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#272B30] bg-[#1A1D20] p-5">
-                    <ShieldCheck className="h-5 w-5 text-[#C8FF48]" />
+                  <div className="rounded-2xl border border-[#1F2937] bg-[#1F2937]/60 p-5">
+                    <ShieldCheck className="h-5 w-5 text-[#3B82F6]" />
                     <h3 className="mt-3 font-heading text-base font-bold">
                       Production-First Code
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A4A9AD]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#D1D5DB]">
                       Strict TypeScript, normalized PostgreSQL, and Row Level
                       Security built in from day one.
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-[#272B30] bg-[#1A1D20] p-5">
-                    <Users className="h-5 w-5 text-[#C8FF48]" />
+                  <div className="rounded-2xl border border-[#1F2937] bg-[#1F2937]/60 p-5">
+                    <Users className="h-5 w-5 text-[#3B82F6]" />
                     <h3 className="mt-3 font-heading text-base font-bold">
                       Founder Accountability
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A4A9AD]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#D1D5DB]">
                       Direct weekly communication with the engineers architecting
                       and shipping your product.
                     </p>
@@ -437,20 +436,20 @@ export default async function HomePage() {
               </Reveal>
 
               <Reveal delay={0.1} className="lg:col-span-5">
-                <About3DComposition />
+                <AboutCodeShowcase />
               </Reveal>
             </div>
           </div>
         </section>
 
-        {/* 07. Development Process — Interactive Timeline (Light #F7F7F2) */}
-        <section className="bg-[#F7F7F2] py-20 sm:py-28">
+        {/* 07. Development Process — Interactive Timeline (Crisp Paper #FFFFFF) */}
+        <section className="border-b border-[#E2E5E9] bg-[#FFFFFF] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                 07 · DEVELOPMENT PROCESS
               </span>
-              <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold tracking-tight text-[#17191A] sm:text-5xl">
+              <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
                 A better process creates better products.
               </h2>
             </Reveal>
@@ -459,16 +458,16 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 08. Meet Our Team (Light #EEEEEA) */}
-        <section className="border-y border-[#DFE1DB] bg-[#EEEEEA] py-20 sm:py-24">
+        {/* 08. Meet Our Team (Swiss Gray #F4F5F7) */}
+        <section className="border-b border-[#E2E5E9] bg-[#F4F5F7] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div className="max-w-2xl">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                     08 · MEET OUR TEAM
                   </span>
-                  <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#17191A] sm:text-5xl">
+                  <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
                     The people behind the pixels and code.
                   </h2>
                 </div>
@@ -487,32 +486,23 @@ export default async function HomePage() {
                   <Reveal key={member.id} delay={idx * 0.06}>
                     <Link
                       href={`/team/${member.slug}`}
-                      className="group block rounded-2xl border border-[#DFE1DB] bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-md"
+                      className="group block rounded-2xl border border-[#E2E5E9] bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-md"
                     >
                       <div className="flex items-center justify-between">
-                        <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-[#111315] font-heading text-sm font-bold text-[#C8FF48]">
-                          {member.avatar_url ? (
-                            <Image
-                              src={member.avatar_url}
-                              alt={member.name}
-                              fill
-                              className="object-cover"
-                            />
-                          ) : (
-                            member.name.slice(0, 2).toUpperCase()
-                          )}
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0052CC] font-heading text-sm font-bold text-white">
+                          {member.name.slice(0, 2).toUpperCase()}
                         </div>
-                        <Badge variant={member.is_founder ? "lime" : "light"}>
+                        <Badge variant={member.is_founder ? "cobalt" : "light"}>
                           {member.is_founder ? "Founder" : "Studio"}
                         </Badge>
                       </div>
-                      <h3 className="mt-4 font-heading text-xl font-bold text-[#17191A]">
+                      <h3 className="mt-4 font-heading text-xl font-bold text-[#111827]">
                         {member.name}
                       </h3>
-                      <p className="mt-1 font-mono text-xs text-[#777B7B]">
+                      <p className="mt-1 font-mono text-xs text-[#4B5563]">
                         {member.designation}
                       </p>
-                      <p className="mt-3 line-clamp-2 text-sm text-[#525658]">
+                      <p className="mt-3 line-clamp-2 text-sm text-[#4B5563]">
                         {member.bio}
                       </p>
                     </Link>
@@ -521,8 +511,8 @@ export default async function HomePage() {
               </div>
             ) : (
               <Reveal delay={0.08}>
-                <div className="mt-10 rounded-2xl border border-[#DFE1DB] bg-white p-8">
-                  <p className="max-w-3xl text-sm leading-relaxed text-[#525658]">
+                <div className="mt-10 rounded-2xl border border-[#E2E5E9] bg-white p-8">
+                  <p className="max-w-3xl text-sm leading-relaxed text-[#4B5563]">
                     Verified SoftZoof team profiles and portraits are managed in
                     the studio CMS and published here as members are onboarded.
                   </p>
@@ -532,14 +522,14 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 09. Client Testimonials (Light #F7F7F2 — verified reviews & case studies) */}
-        <section className="bg-[#F7F7F2] py-20 sm:py-24">
+        {/* 09. Client Testimonials (Crisp Paper #FFFFFF) */}
+        <section className="border-b border-[#E2E5E9] bg-[#FFFFFF] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                 09 · CLIENT TESTIMONIALS
               </span>
-              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#17191A] sm:text-5xl">
+              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
                 Good work builds lasting relationships.
               </h2>
             </Reveal>
@@ -549,16 +539,16 @@ export default async function HomePage() {
                 {testimonials.slice(0, 3).map((t) => (
                   <blockquote
                     key={t.id}
-                    className="flex flex-col justify-between rounded-2xl border border-[#DFE1DB] bg-white p-7"
+                    className="flex flex-col justify-between rounded-2xl border border-[#E2E5E9] bg-[#F4F5F7] p-7"
                   >
-                    <p className="text-sm leading-relaxed text-[#17191A]">
+                    <p className="text-sm leading-relaxed text-[#111827]">
                       &ldquo;{t.quote}&rdquo;
                     </p>
-                    <footer className="mt-6 border-t border-[#EEEEEA] pt-4">
-                      <p className="font-heading text-sm font-bold text-[#17191A]">
+                    <footer className="mt-6 border-t border-[#E2E5E9] pt-4">
+                      <p className="font-heading text-sm font-bold text-[#111827]">
                         {t.author_name}
                       </p>
-                      <p className="text-xs text-[#777B7B]">
+                      <p className="text-xs text-[#4B5563]">
                         {t.author_role}, {t.company}
                       </p>
                     </footer>
@@ -567,11 +557,11 @@ export default async function HomePage() {
               </div>
             ) : (
               <Reveal delay={0.08}>
-                <div className="mt-8 rounded-2xl border border-[#DFE1DB] bg-white p-8">
-                  <p className="max-w-3xl text-sm leading-relaxed text-[#525658]">
+                <div className="mt-8 rounded-2xl border border-[#E2E5E9] bg-[#F4F5F7] p-8">
+                  <p className="max-w-3xl text-sm leading-relaxed text-[#4B5563]">
                     We publish only verified client reviews upon production
                     launch. Explore our detailed engineering case studies in{" "}
-                    <Link href="/work" className="font-semibold text-[#17191A] underline">
+                    <Link href="/work" className="font-semibold text-[#0052CC] underline">
                       Our Work
                     </Link>{" "}
                     or estimate your project scope below.
@@ -582,17 +572,17 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 10. AI Project Consultant (Dark #111315) */}
-        <section className="bg-[#111315] py-20 text-[#F7F7F2] sm:py-28">
+        {/* 10. AI Project Consultant (Deep Graphite #111827) */}
+        <section className="bg-[#111827] py-20 text-white sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#C8FF48]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#93C5FD]">
                 10 · AI PROJECT CONSULTANT
               </span>
               <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold tracking-tight sm:text-5xl">
                 Plan your scope, timeline &amp; investment in seconds.
               </h2>
-              <p className="mt-4 max-w-2xl text-base text-[#A4A9AD]">
+              <p className="mt-4 max-w-2xl text-base text-[#D1D5DB]">
                 Select your product category, build stage, and core modules to
                 preview an indicative timeline and budget in USD or INR.
               </p>
@@ -602,14 +592,14 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 11. Frequently Asked Questions (Light #F7F7F2) */}
-        <section className="bg-[#F7F7F2] py-20 sm:py-24">
+        {/* 11. Frequently Asked Questions (Crisp Paper #FFFFFF) */}
+        <section className="bg-[#FFFFFF] py-20 sm:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                 11 · FREQUENTLY ASKED QUESTIONS
               </span>
-              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#17191A] sm:text-5xl">
+              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
                 Common client queries.
               </h2>
             </Reveal>
@@ -618,11 +608,11 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 12. Start Your Project (Dark #111315) */}
+        {/* 12. Start Your Project (Deep Graphite #111827) */}
         <CtaSection contactEmail={settings.contact_email} />
       </main>
 
-      {/* 13. Footer (Dark #111315) */}
+      {/* 13. Footer (Deep Graphite #111827) */}
       <Footer settings={settings} socialLinks={socialLinks} />
     </div>
   );

@@ -83,7 +83,7 @@ export function InteractiveProcessTimeline() {
       <div className="relative">
         <div
           aria-hidden="true"
-          className="absolute left-0 right-0 top-6 hidden h-0.5 bg-[#DFE1DB] lg:block"
+          className="absolute left-0 right-0 top-6 hidden h-0.5 bg-[#E2E5E9] lg:block"
         />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {PHASES.map((phase, idx) => {
@@ -96,16 +96,16 @@ export function InteractiveProcessTimeline() {
                 className={cn(
                   "group relative flex flex-col items-start rounded-2xl border p-4 text-left transition-all cursor-pointer lg:items-center lg:text-center",
                   active
-                    ? "border-[#111315] bg-[#111315] text-[#F7F7F2] shadow-md"
-                    : "border-[#DFE1DB] bg-white text-[#17191A] hover:border-[#17191A]/40"
+                    ? "border-[#0052CC] bg-[#111827] text-white shadow-md"
+                    : "border-[#E2E5E9] bg-white text-[#111827] hover:border-[#0052CC]/40"
                 )}
               >
                 <span
                   className={cn(
                     "relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full font-mono text-xs font-bold transition-colors",
                     active
-                      ? "bg-[#C8FF48] text-[#111315]"
-                      : "bg-[#EEEEEA] text-[#17191A] group-hover:bg-[#C8FF48]/40"
+                      ? "bg-[#0052CC] text-white"
+                      : "bg-[#F4F5F7] text-[#111827] group-hover:bg-[#EBF2FF] group-hover:text-[#0052CC]"
                   )}
                 >
                   {phase.step}
@@ -116,7 +116,7 @@ export function InteractiveProcessTimeline() {
                 <span
                   className={cn(
                     "mt-1 font-mono text-[10px] uppercase tracking-wider",
-                    active ? "text-[#C8FF48]" : "text-[#777B7B]"
+                    active ? "text-[#93C5FD]" : "text-[#4B5563]"
                   )}
                 >
                   {phase.duration}
@@ -128,27 +128,27 @@ export function InteractiveProcessTimeline() {
       </div>
 
       {/* Active Phase Detail Panel */}
-      <div className="grid gap-8 rounded-2xl border border-[#DFE1DB] bg-white p-7 sm:p-9 lg:grid-cols-12 lg:items-center">
+      <div className="grid gap-8 rounded-2xl border border-[#E2E5E9] bg-white p-7 sm:p-9 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-6">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
             PHASE {current.step} · {current.duration}
           </span>
-          <h3 className="mt-2 font-heading text-2xl font-bold text-[#17191A] sm:text-3xl">
+          <h3 className="mt-2 font-heading text-2xl font-bold text-[#111827] sm:text-3xl">
             {current.title}
           </h3>
-          <p className="mt-3 text-base leading-relaxed text-[#525658]">
+          <p className="mt-3 text-base leading-relaxed text-[#4B5563]">
             {current.summary}
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#EEEEEA] bg-[#F7F7F2] p-6 lg:col-span-6">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#777B7B]">
+        <div className="rounded-xl border border-[#E2E5E9] bg-[#F4F5F7] p-6 lg:col-span-6">
+          <p className="font-mono text-xs uppercase tracking-wider text-[#4B5563]">
             Key Deliverables
           </p>
           <ul className="mt-4 space-y-3">
             {current.deliverables.map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-sm text-[#17191A]">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#111315]" />
+              <li key={item} className="flex items-start gap-2.5 text-sm text-[#111827]">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0052CC]" />
                 {item}
               </li>
             ))}

@@ -24,26 +24,26 @@ export default async function WorkPage() {
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F7F2]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
       {/* Reference 5. Work / Portfolio: Light editorial header + filterable grid */}
       <Navbar theme="light" />
       <main className="flex-1">
-        <section className="bg-[#F7F7F2] pb-8 pt-16 sm:pt-20">
+        <section className="bg-[#FFFFFF] pb-8 pt-16 sm:pt-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
               Portfolio
             </span>
-            <h1 className="mt-3 max-w-3xl font-heading text-4xl font-bold tracking-tight text-[#17191A] sm:text-6xl">
-              Our Work<span className="text-[#777B7B]">.</span>
+            <h1 className="mt-3 max-w-3xl font-heading text-4xl font-bold tracking-tight text-[#111827] sm:text-6xl">
+              Our Work<span className="text-[#4B5563]">.</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#525658] sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
               A selection of products we&apos;ve designed, architected, and
               engineered across web, mobile, SaaS, and enterprise operations.
             </p>
           </div>
         </section>
 
-        <section className="bg-[#F7F7F2] pb-20 pt-4 sm:pb-24">
+        <section className="bg-[#FFFFFF] pb-20 pt-4 sm:pb-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <PortfolioGrid projects={projects} />
           </div>

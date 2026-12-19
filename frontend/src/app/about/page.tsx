@@ -44,21 +44,21 @@ export default async function AboutPage() {
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F7F2]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
       <Navbar theme="light" />
       <main className="flex-1">
         {/* Reference 2. About: Light 2-column split hero */}
-        <section className="border-b border-[#DFE1DB] bg-[#F7F7F2] py-16 sm:py-24">
+        <section className="border-b border-[#E2E5E9] bg-[#FFFFFF] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
                   Studio Overview
                 </span>
-                <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-[#17191A] sm:text-6xl">
-                  About SoftZoof<span className="text-[#777B7B]">.</span>
+                <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-[#111827] sm:text-6xl">
+                  About SoftZoof<span className="text-[#4B5563]">.</span>
                 </h1>
-                <p className="mt-6 text-base leading-relaxed text-[#525658] sm:text-lg">
+                <p className="mt-6 text-base leading-relaxed text-[#4B5563] sm:text-lg">
                   We&apos;re a founder-led team of builders, thinkers, and
                   problem-solvers focused on creating impactful digital
                   products. {settings.positioning}
@@ -77,18 +77,18 @@ export default async function AboutPage() {
 
               {/* Studio Architecture Showcase Card */}
               <div className="lg:col-span-6">
-                <div className="rounded-3xl border border-[#272B30] bg-[#111315] p-8 text-[#F7F7F2] shadow-xl">
-                  <div className="flex items-center justify-between border-b border-[#272B30] pb-4">
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#C8FF48]">
+                <div className="rounded-3xl border border-[#1F2937] bg-[#111827] p-8 text-[#FFFFFF] shadow-xl">
+                  <div className="flex items-center justify-between border-b border-[#1F2937] pb-4">
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                       SoftZoof Studio Model
                     </span>
-                    <span className="font-mono text-xs text-[#777B7B]">
+                    <span className="font-mono text-xs text-[#4B5563]">
                       {settings.location}
                     </span>
                   </div>
                   <div className="mt-6 space-y-5">
                     <div className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1A1D20] text-[#C8FF48]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1F2937] text-[#0052CC]">
                         <Layers className="h-5 w-5" />
                       </div>
                       <div>
@@ -102,7 +102,7 @@ export default async function AboutPage() {
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1A1D20] text-[#C8FF48]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1F2937] text-[#0052CC]">
                         <ShieldCheck className="h-5 w-5" />
                       </div>
                       <div>
@@ -116,7 +116,7 @@ export default async function AboutPage() {
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1A1D20] text-[#C8FF48]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1F2937] text-[#0052CC]">
                         <Users className="h-5 w-5" />
                       </div>
                       <div>
@@ -136,13 +136,13 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-[#EEEEEA] py-20 sm:py-24">
+        <section className="bg-[#F4F5F7] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
                 Core Principles
               </span>
-              <h2 className="mt-3 font-heading text-3xl font-bold text-[#17191A] sm:text-4xl">
+              <h2 className="mt-3 font-heading text-3xl font-bold text-[#111827] sm:text-4xl">
                 How we work on every engagement.
               </h2>
             </div>
@@ -151,13 +151,13 @@ export default async function AboutPage() {
               {PRINCIPLES.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-[#DFE1DB] bg-white p-7"
+                  className="rounded-2xl border border-[#E2E5E9] bg-white p-7"
                 >
-                  <CheckCircle2 className="h-5 w-5 text-[#111315]" />
-                  <h3 className="mt-4 font-heading text-xl font-bold text-[#17191A]">
+                  <CheckCircle2 className="h-5 w-5 text-[#111827]" />
+                  <h3 className="mt-4 font-heading text-xl font-bold text-[#111827]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#525658]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
                     {item.description}
                   </p>
                 </div>

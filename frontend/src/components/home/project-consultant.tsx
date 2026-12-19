@@ -76,15 +76,15 @@ export function ProjectConsultant() {
   return (
     <div className="mt-12 grid gap-8 lg:grid-cols-12">
       {/* Left: Interactive Configurator */}
-      <div className="space-y-6 rounded-2xl border border-[#272B30] bg-[#1A1D20] p-6 sm:p-8 lg:col-span-7">
+      <div className="space-y-6 rounded-2xl border border-[#1F2937] bg-[#1F2937]/60 p-6 sm:p-8 lg:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <Calculator className="h-5 w-5 text-[#C8FF48]" />
-            <h3 className="font-heading text-lg font-bold text-[#F7F7F2]">
+            <Calculator className="h-5 w-5 text-[#93C5FD]" />
+            <h3 className="font-heading text-lg font-bold text-white">
               Configure Your Scope
             </h3>
           </div>
-          <div className="flex rounded-xl border border-[#272B30] bg-[#111315] p-1">
+          <div className="flex rounded-xl border border-[#374151] bg-[#111827] p-1">
             {(["USD", "INR"] as const).map((curr) => (
               <button
                 key={curr}
@@ -93,8 +93,8 @@ export function ProjectConsultant() {
                 className={cn(
                   "rounded-lg px-3 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer",
                   currency === curr
-                    ? "bg-[#C8FF48] text-[#111315]"
-                    : "text-[#A4A9AD] hover:text-[#F7F7F2]"
+                    ? "bg-[#0052CC] text-white"
+                    : "text-[#D1D5DB] hover:text-white"
                 )}
               >
                 {curr}
@@ -105,7 +105,7 @@ export function ProjectConsultant() {
 
         {/* Project Type */}
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-[#777B7B]">
+          <p className="font-mono text-xs uppercase tracking-wider text-[#9CA3AF]">
             1. Product Category
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -117,8 +117,8 @@ export function ProjectConsultant() {
                 className={cn(
                   "rounded-xl border px-3.5 py-2 text-xs font-medium transition-all cursor-pointer",
                   projectType === pt.id
-                    ? "border-[#C8FF48] bg-[#C8FF48]/15 text-[#C8FF48]"
-                    : "border-[#272B30] bg-[#111315] text-[#C9CDD1] hover:border-[#777B7B]"
+                    ? "border-[#0052CC] bg-[#0052CC] text-white"
+                    : "border-[#374151] bg-[#111827] text-[#D1D5DB] hover:border-[#93C5FD]"
                 )}
               >
                 {pt.label}
@@ -129,7 +129,7 @@ export function ProjectConsultant() {
 
         {/* Scope Tier */}
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-[#777B7B]">
+          <p className="font-mono text-xs uppercase tracking-wider text-[#9CA3AF]">
             2. Build Stage
           </p>
           <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
@@ -141,8 +141,8 @@ export function ProjectConsultant() {
                 className={cn(
                   "rounded-xl border p-3 text-left text-xs font-medium transition-all cursor-pointer",
                   scope === sc.id
-                    ? "border-[#C8FF48] bg-[#C8FF48]/15 text-[#F7F7F2]"
-                    : "border-[#272B30] bg-[#111315] text-[#A4A9AD] hover:border-[#777B7B]"
+                    ? "border-[#0052CC] bg-[#0052CC]/25 text-white"
+                    : "border-[#374151] bg-[#111827] text-[#D1D5DB] hover:border-[#93C5FD]"
                 )}
               >
                 {sc.label}
@@ -153,7 +153,7 @@ export function ProjectConsultant() {
 
         {/* Modules */}
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-[#777B7B]">
+          <p className="font-mono text-xs uppercase tracking-wider text-[#9CA3AF]">
             3. Core Capabilities
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -167,8 +167,8 @@ export function ProjectConsultant() {
                   className={cn(
                     "rounded-xl border px-3.5 py-2 text-xs font-medium transition-all cursor-pointer",
                     active
-                      ? "border-[#C8FF48] bg-[#C8FF48] text-[#111315] font-semibold"
-                      : "border-[#272B30] bg-[#111315] text-[#C9CDD1] hover:border-[#777B7B]"
+                      ? "border-[#0052CC] bg-[#0052CC] text-white font-semibold"
+                      : "border-[#374151] bg-[#111827] text-[#D1D5DB] hover:border-[#93C5FD]"
                   )}
                 >
                   {mod.label}
@@ -180,49 +180,49 @@ export function ProjectConsultant() {
       </div>
 
       {/* Right: Live Estimate & Blueprint */}
-      <div className="flex flex-col justify-between rounded-2xl border border-[#2D3238] bg-[#16191D] p-6 sm:p-8 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-2xl border border-[#374151] bg-[#0B1120] p-6 sm:p-8 lg:col-span-5">
         <div className="space-y-6">
-          <div className="flex items-center justify-between border-b border-[#272B30] pb-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C8FF48]">
+          <div className="flex items-center justify-between border-b border-[#1F2937] pb-4">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#93C5FD]">
               INDICATIVE ESTIMATE
             </span>
-            <span className="font-mono text-[11px] text-[#777B7B]">
+            <span className="font-mono text-[11px] text-[#9CA3AF]">
               {selectedScopeObj.label}
             </span>
           </div>
 
           <div>
-            <p className="font-mono text-xs text-[#777B7B]">Estimated Investment</p>
-            <p className="mt-1 font-heading text-3xl font-bold text-[#F7F7F2] sm:text-4xl">
+            <p className="font-mono text-xs text-[#9CA3AF]">Estimated Investment</p>
+            <p className="mt-1 font-heading text-3xl font-bold text-white sm:text-4xl">
               {formatCurrency(lowEstimate, currency)} –{" "}
               {formatCurrency(highEstimate, currency)}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 rounded-xl border border-[#272B30] bg-[#111315] p-4">
+          <div className="grid grid-cols-2 gap-4 rounded-xl border border-[#1F2937] bg-[#111827] p-4">
             <div>
-              <p className="flex items-center gap-1.5 font-mono text-[11px] text-[#777B7B]">
-                <Clock className="h-3.5 w-3.5 text-[#C8FF48]" /> Timeline
+              <p className="flex items-center gap-1.5 font-mono text-[11px] text-[#9CA3AF]">
+                <Clock className="h-3.5 w-3.5 text-[#3B82F6]" /> Timeline
               </p>
-              <p className="mt-1 font-heading text-lg font-bold text-[#F7F7F2]">
+              <p className="mt-1 font-heading text-lg font-bold text-white">
                 {minWeeks}–{maxWeeks} Weeks
               </p>
             </div>
             <div>
-              <p className="flex items-center gap-1.5 font-mono text-[11px] text-[#777B7B]">
-                <Layers className="h-3.5 w-3.5 text-[#C8FF48]" /> Architecture
+              <p className="flex items-center gap-1.5 font-mono text-[11px] text-[#9CA3AF]">
+                <Layers className="h-3.5 w-3.5 text-[#3B82F6]" /> Architecture
               </p>
-              <p className="mt-1 font-heading text-lg font-bold text-[#F7F7F2]">
+              <p className="mt-1 font-heading text-lg font-bold text-white">
                 Next.js + SQL
               </p>
             </div>
           </div>
 
           <div className="space-y-2">
-            <p className="flex items-center gap-1.5 font-mono text-xs text-[#777B7B]">
-              <Cpu className="h-3.5 w-3.5 text-[#C8FF48]" /> Recommended Stack
+            <p className="flex items-center gap-1.5 font-mono text-xs text-[#9CA3AF]">
+              <Cpu className="h-3.5 w-3.5 text-[#3B82F6]" /> Recommended Stack
             </p>
-            <p className="text-xs leading-relaxed text-[#A4A9AD]">
+            <p className="text-xs leading-relaxed text-[#D1D5DB]">
               TypeScript, Next.js App Router, Supabase PostgreSQL with Row Level
               Security, and Vercel deployment
               {selectedModules.includes("mobile") ? " + Flutter / React Native" : ""}
@@ -231,14 +231,14 @@ export function ProjectConsultant() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-[#272B30] pt-6">
+        <div className="mt-8 border-t border-[#1F2937] pt-6">
           <Button asChild size="lg" variant="primary" className="w-full rounded-full">
             <Link href={`/contact?type=${encodeURIComponent(projectType)}`}>
               Request Exact Proposal
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </Button>
-          <p className="mt-2.5 text-center font-mono text-[10px] text-[#777B7B]">
+          <p className="mt-2.5 text-center font-mono text-[10px] text-[#9CA3AF]">
             Final quote confirmed after a free 30-minute discovery call.
           </p>
         </div>

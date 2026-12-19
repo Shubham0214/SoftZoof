@@ -37,8 +37,8 @@ export function PortfolioGrid({ projects }: { projects: Project[] }) {
               className={cn(
                 "rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all cursor-pointer",
                 isActive
-                  ? "bg-[#111315] text-[#C8FF48] shadow-sm"
-                  : "border border-[#DFE1DB] bg-white text-[#525658] hover:border-[#17191A] hover:text-[#17191A]"
+                  ? "bg-[#0052CC] text-white shadow-sm"
+                  : "border border-[#E2E5E9] bg-white text-[#4B5563] hover:border-[#0052CC]/50 hover:text-[#111827]"
               )}
             >
               {category}

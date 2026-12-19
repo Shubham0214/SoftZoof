@@ -16,27 +16,27 @@ export default async function PrivacyPage() {
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F7F2]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
       <Navbar theme="light" />
-      <main className="flex-1 bg-[#F7F7F2] py-16 sm:py-24">
+      <main className="flex-1 bg-[#FFFFFF] py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
             Legal
           </span>
-          <h1 className="font-heading text-4xl font-bold text-[#17191A]">
+          <h1 className="font-heading text-4xl font-bold text-[#111827]">
             Privacy Policy
           </h1>
-          <p className="text-sm text-[#777B7B]">
+          <p className="text-sm text-[#4B5563]">
             Effective Date: December 2026 · {settings.studio_name}
           </p>
 
-          <div className="space-y-5 text-sm leading-relaxed text-[#525658] sm:text-base">
+          <div className="space-y-5 text-sm leading-relaxed text-[#4B5563] sm:text-base">
             <p>
               SoftZoof respects your privacy. This policy explains what
               information we collect when you visit our website or submit a
               project inquiry, and how we use and protect it.
             </p>
-            <h2 className="font-heading text-xl font-bold text-[#17191A]">
+            <h2 className="font-heading text-xl font-bold text-[#111827]">
               1. Information We Collect
             </h2>
             <p>
@@ -46,7 +46,7 @@ export default async function PrivacyPage() {
               abuse prevention, we also process a one-way cryptographic hash of
               your IP address for rate limiting.
             </p>
-            <h2 className="font-heading text-xl font-bold text-[#17191A]">
+            <h2 className="font-heading text-xl font-bold text-[#111827]">
               2. How We Use Information
             </h2>
             <p>
@@ -54,7 +54,7 @@ export default async function PrivacyPage() {
               respond to you, and prepare proposals or technical scoping. We do
               not sell or rent your contact information to third parties.
             </p>
-            <h2 className="font-heading text-xl font-bold text-[#17191A]">
+            <h2 className="font-heading text-xl font-bold text-[#111827]">
               3. Data Storage &amp; Security
             </h2>
             <p>
@@ -62,7 +62,7 @@ export default async function PrivacyPage() {
               Level Security (RLS) so only authorized SoftZoof administrators
               can access them.
             </p>
-            <h2 className="font-heading text-xl font-bold text-[#17191A]">
+            <h2 className="font-heading text-xl font-bold text-[#111827]">
               4. Contact &amp; Deletion Requests
             </h2>
             <p>
@@ -70,7 +70,7 @@ export default async function PrivacyPage() {
               time by emailing{" "}
               <a
                 href={`mailto:${settings.contact_email}`}
-                className="font-semibold text-[#17191A] underline"
+                className="font-semibold text-[#111827] underline"
               >
                 {settings.contact_email}
               </a>

@@ -39,15 +39,15 @@ export function FaqAccordion() {
         <Accordion.Item
           key={faq.q}
           value={`item-${idx}`}
-          className="overflow-hidden rounded-2xl border border-[#DFE1DB] bg-white transition-colors"
+          className="overflow-hidden rounded-2xl border border-[#E2E5E9] bg-white transition-colors"
         >
           <Accordion.Header>
-            <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-heading text-base font-bold text-[#17191A] sm:text-lg cursor-pointer">
+            <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-heading text-base font-bold text-[#111827] sm:text-lg cursor-pointer">
               <span>{faq.q}</span>
-              <ChevronDown className="h-5 w-5 shrink-0 text-[#777B7B] transition-transform duration-200 group-data-[state=open]:rotate-180" />
+              <ChevronDown className="h-5 w-5 shrink-0 text-[#4B5563] transition-transform duration-200 group-data-[state=open]:rotate-180 group-data-[state=open]:text-[#0052CC]" />
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="px-6 pb-5 text-sm leading-relaxed text-[#525658] sm:text-base">
+          <Accordion.Content className="px-6 pb-5 text-sm leading-relaxed text-[#4B5563] sm:text-base">
             {faq.a}
           </Accordion.Content>
         </Accordion.Item>

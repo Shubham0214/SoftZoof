@@ -16,22 +16,22 @@ export default async function TermsPage() {
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F7F2]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
       <Navbar theme="light" />
-      <main className="flex-1 bg-[#F7F7F2] py-16 sm:py-24">
+      <main className="flex-1 bg-[#FFFFFF] py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
             Legal
           </span>
-          <h1 className="font-heading text-4xl font-bold text-[#17191A]">
+          <h1 className="font-heading text-4xl font-bold text-[#111827]">
             Terms &amp; Conditions
           </h1>
-          <p className="text-sm text-[#777B7B]">
+          <p className="text-sm text-[#4B5563]">
             Effective Date: December 2026 · {settings.studio_name}
           </p>
 
-          <div className="space-y-5 text-sm leading-relaxed text-[#525658] sm:text-base">
-            <h2 className="font-heading text-xl font-bold text-[#17191A]">
+          <div className="space-y-5 text-sm leading-relaxed text-[#4B5563] sm:text-base">
+            <h2 className="font-heading text-xl font-bold text-[#111827]">
               1. Website Use
             </h2>
             <p>
@@ -39,7 +39,7 @@ export default async function TermsPage() {
               purposes only and not to attempt unauthorized access, automated
               scraping, or disruption of our inquiry APIs.
             </p>
-            <h2 className="font-heading text-xl font-bold text-[#17191A]">
+            <h2 className="font-heading text-xl font-bold text-[#111827]">
               2. Project Engagements
             </h2>
             <p>
@@ -48,7 +48,7 @@ export default async function TermsPage() {
               design, and consulting engagements are governed by a separate
               written Statement of Work (SOW) signed by both parties.
             </p>
-            <h2 className="font-heading text-xl font-bold text-[#17191A]">
+            <h2 className="font-heading text-xl font-bold text-[#111827]">
               3. Intellectual Property
             </h2>
             <p>
@@ -56,14 +56,14 @@ export default async function TermsPage() {
               elements remain the property of SoftZoof unless otherwise
               specified in a client agreement.
             </p>
-            <h2 className="font-heading text-xl font-bold text-[#17191A]">
+            <h2 className="font-heading text-xl font-bold text-[#111827]">
               4. Contact
             </h2>
             <p>
               Questions regarding these terms may be directed to{" "}
               <a
                 href={`mailto:${settings.contact_email}`}
-                className="font-semibold text-[#17191A] underline"
+                className="font-semibold text-[#111827] underline"
               >
                 {settings.contact_email}
               </a>

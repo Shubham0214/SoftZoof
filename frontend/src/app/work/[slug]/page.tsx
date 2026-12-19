@@ -45,9 +45,9 @@ function CaseStudyBlock({
 }) {
   if (!content) return null;
   return (
-    <div className="rounded-2xl border border-[#DFE1DB] bg-white p-7">
-      <h2 className="font-heading text-xl font-bold text-[#17191A]">{title}</h2>
-      <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#525658] sm:text-base">
+    <div className="rounded-2xl border border-[#E2E5E9] bg-white p-7">
+      <h2 className="font-heading text-xl font-bold text-[#111827]">{title}</h2>
+      <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#4B5563] sm:text-base">
         {content}
       </p>
     </div>
@@ -74,15 +74,15 @@ export default async function CaseStudyPage({
     .slice(0, 2);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F7F2]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
       {/* Reference 6. Project Case Study: Light header + 2-column split hero */}
       <Navbar theme="light" />
       <main className="flex-1">
-        <section className="border-b border-[#DFE1DB] bg-[#F7F7F2] py-16 sm:py-20">
+        <section className="border-b border-[#E2E5E9] bg-[#FFFFFF] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#777B7B] hover:text-[#17191A]"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#4B5563] hover:text-[#111827]"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Back to Work
             </Link>
@@ -95,11 +95,11 @@ export default async function CaseStudyPage({
                   <Badge variant="outline">{project.industry}</Badge>
                 </div>
 
-                <h1 className="mt-5 font-heading text-4xl font-bold tracking-tight text-[#17191A] sm:text-5xl">
+                <h1 className="mt-5 font-heading text-4xl font-bold tracking-tight text-[#111827] sm:text-5xl">
                   {project.title}
                 </h1>
                 {project.tagline && (
-                  <p className="mt-4 text-base leading-relaxed text-[#525658] sm:text-lg">
+                  <p className="mt-4 text-base leading-relaxed text-[#4B5563] sm:text-lg">
                     {project.tagline}
                   </p>
                 )}
@@ -129,18 +129,18 @@ export default async function CaseStudyPage({
 
               {/* Right: Device / Browser Showcase Frame */}
               <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-2xl border border-[#DFE1DB] bg-[#111315] shadow-xl">
-                  <div className="flex items-center justify-between border-b border-[#272B30] bg-[#1A1D20] px-4 py-2.5">
+                <div className="overflow-hidden rounded-2xl border border-[#E2E5E9] bg-[#111827] shadow-xl">
+                  <div className="flex items-center justify-between border-b border-[#1F2937] bg-[#1F2937] px-4 py-2.5">
                     <div className="flex items-center gap-1.5">
                       <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                       <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#C8FF48]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#0052CC]" />
                     </div>
-                    <span className="font-mono text-[11px] text-[#777B7B]">
+                    <span className="font-mono text-[11px] text-[#4B5563]">
                       softzoof.com/work/{project.slug}
                     </span>
                   </div>
-                  <div className="relative aspect-[16/10] w-full bg-[#111315]">
+                  <div className="relative aspect-[16/10] w-full bg-[#111827]">
                     {project.cover_image_url ? (
                       <Image
                         src={project.cover_image_url}
@@ -149,8 +149,8 @@ export default async function CaseStudyPage({
                         className="object-cover"
                       />
                     ) : (
-                      <div className="flex h-full flex-col justify-between p-8 text-[#F7F7F2]">
-                        <span className="font-mono text-xs uppercase tracking-widest text-[#C8FF48]">
+                      <div className="flex h-full flex-col justify-between p-8 text-[#FFFFFF]">
+                        <span className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                           {project.industry}
                         </span>
                         <div>
@@ -169,7 +169,7 @@ export default async function CaseStudyPage({
         </section>
 
         {/* Body */}
-        <section className="bg-[#F7F7F2] py-16 sm:py-20">
+        <section className="bg-[#FFFFFF] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="space-y-6 lg:col-span-8">
@@ -182,17 +182,17 @@ export default async function CaseStudyPage({
                 <CaseStudyBlock title="System Architecture" content={project.architecture} />
 
                 {project.features.length > 0 && (
-                  <div className="rounded-2xl border border-[#DFE1DB] bg-white p-7">
-                    <h2 className="font-heading text-xl font-bold text-[#17191A]">
+                  <div className="rounded-2xl border border-[#E2E5E9] bg-white p-7">
+                    <h2 className="font-heading text-xl font-bold text-[#111827]">
                       Core Features
                     </h2>
                     <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                       {project.features.map((feat) => (
                         <li
                           key={feat}
-                          className="flex items-start gap-2.5 text-sm text-[#525658]"
+                          className="flex items-start gap-2.5 text-sm text-[#4B5563]"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#111315]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#111827]" />
                           {feat}
                         </li>
                       ))}
@@ -207,17 +207,17 @@ export default async function CaseStudyPage({
                 />
 
                 {project.media && project.media.length > 0 && (
-                  <div className="rounded-2xl border border-[#DFE1DB] bg-white p-7">
-                    <h2 className="font-heading text-xl font-bold text-[#17191A]">
+                  <div className="rounded-2xl border border-[#E2E5E9] bg-white p-7">
+                    <h2 className="font-heading text-xl font-bold text-[#111827]">
                       Screenshots &amp; Media
                     </h2>
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
                       {project.media.map((m) => (
                         <figure
                           key={m.id}
-                          className="overflow-hidden rounded-xl border border-[#DFE1DB]"
+                          className="overflow-hidden rounded-xl border border-[#E2E5E9]"
                         >
-                          <div className="relative aspect-video bg-[#111315]">
+                          <div className="relative aspect-video bg-[#111827]">
                             <Image
                               src={m.url}
                               alt={m.alt_text || project.title}
@@ -226,7 +226,7 @@ export default async function CaseStudyPage({
                             />
                           </div>
                           {m.caption && (
-                            <figcaption className="p-3 text-xs text-[#777B7B]">
+                            <figcaption className="p-3 text-xs text-[#4B5563]">
                               {m.caption}
                             </figcaption>
                           )}
@@ -238,27 +238,27 @@ export default async function CaseStudyPage({
               </div>
 
               <aside className="space-y-6 lg:col-span-4">
-                <div className="rounded-2xl border border-[#DFE1DB] bg-white p-7">
-                  <h2 className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+                <div className="rounded-2xl border border-[#E2E5E9] bg-white p-7">
+                  <h2 className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
                     Project Metadata
                   </h2>
                   <dl className="mt-4 space-y-4 text-sm">
                     <div>
-                      <dt className="font-mono text-xs text-[#777B7B]">Status</dt>
-                      <dd className="mt-1 font-semibold text-[#17191A]">
+                      <dt className="font-mono text-xs text-[#4B5563]">Status</dt>
+                      <dd className="mt-1 font-semibold text-[#111827]">
                         {project.status}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-xs text-[#777B7B]">Industry</dt>
-                      <dd className="mt-1 font-semibold text-[#17191A]">
+                      <dt className="font-mono text-xs text-[#4B5563]">Industry</dt>
+                      <dd className="mt-1 font-semibold text-[#111827]">
                         {project.industry}
                       </dd>
                     </div>
                     {project.timeline && (
                       <div>
-                        <dt className="font-mono text-xs text-[#777B7B]">Timeline</dt>
-                        <dd className="mt-1 font-semibold text-[#17191A]">
+                        <dt className="font-mono text-xs text-[#4B5563]">Timeline</dt>
+                        <dd className="mt-1 font-semibold text-[#111827]">
                           {project.timeline}
                         </dd>
                       </div>
@@ -267,15 +267,15 @@ export default async function CaseStudyPage({
                 </div>
 
                 {project.technologies && project.technologies.length > 0 && (
-                  <div className="rounded-2xl border border-[#DFE1DB] bg-white p-7">
-                    <h2 className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+                  <div className="rounded-2xl border border-[#E2E5E9] bg-white p-7">
+                    <h2 className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
                       Technology Stack
                     </h2>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {project.technologies.map((tech) => (
                         <span
                           key={tech.id}
-                          className="rounded-lg border border-[#DFE1DB] bg-[#F7F7F2] px-3 py-1.5 font-mono text-xs text-[#17191A]"
+                          className="rounded-lg border border-[#E2E5E9] bg-[#FFFFFF] px-3 py-1.5 font-mono text-xs text-[#111827]"
                         >
                           {tech.name}
                         </span>
@@ -285,15 +285,15 @@ export default async function CaseStudyPage({
                 )}
 
                 {project.team_contributions.length > 0 && (
-                  <div className="rounded-2xl border border-[#DFE1DB] bg-white p-7">
-                    <h2 className="font-mono text-xs uppercase tracking-widest text-[#777B7B]">
+                  <div className="rounded-2xl border border-[#E2E5E9] bg-white p-7">
+                    <h2 className="font-mono text-xs uppercase tracking-widest text-[#4B5563]">
                       Team Contributions
                     </h2>
                     <ul className="mt-4 space-y-3">
                       {project.team_contributions.map((tc, i) => (
                         <li key={i} className="text-sm">
-                          <p className="font-semibold text-[#17191A]">{tc.role}</p>
-                          <p className="text-xs text-[#525658]">{tc.area}</p>
+                          <p className="font-semibold text-[#111827]">{tc.role}</p>
+                          <p className="text-xs text-[#4B5563]">{tc.area}</p>
                         </li>
                       ))}
                     </ul>
@@ -301,8 +301,8 @@ export default async function CaseStudyPage({
                 )}
 
                 {project.verified_outcomes.length > 0 && (
-                  <div className="rounded-2xl border border-[#272B30] bg-[#111315] p-7 text-[#F7F7F2]">
-                    <h2 className="font-mono text-xs uppercase tracking-widest text-[#C8FF48]">
+                  <div className="rounded-2xl border border-[#1F2937] bg-[#111827] p-7 text-[#FFFFFF]">
+                    <h2 className="font-mono text-xs uppercase tracking-widest text-[#0052CC]">
                       Verified Outcomes
                     </h2>
                     <ul className="mt-4 space-y-3">
@@ -318,8 +318,8 @@ export default async function CaseStudyPage({
             </div>
 
             {related.length > 0 && (
-              <div className="mt-20 border-t border-[#DFE1DB] pt-16">
-                <h2 className="font-heading text-2xl font-bold text-[#17191A]">
+              <div className="mt-20 border-t border-[#E2E5E9] pt-16">
+                <h2 className="font-heading text-2xl font-bold text-[#111827]">
                   Related Case Studies
                 </h2>
                 <div className="mt-8 grid gap-8 md:grid-cols-2">

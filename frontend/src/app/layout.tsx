@@ -73,7 +73,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#F7F7F2] text-[#17191A] antialiased selection:bg-[#C8FF48] selection:text-[#111315]">
+      <body className="min-h-screen bg-[#FFFFFF] text-[#111827] antialiased selection:bg-[#EBF2FF] selection:text-[#0052CC]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

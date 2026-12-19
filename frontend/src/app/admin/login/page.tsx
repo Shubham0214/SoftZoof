@@ -44,15 +44,15 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#111315] px-4 text-[#F7F7F2]">
-      <div className="w-full max-w-md rounded-2xl border border-[#272B30] bg-[#1A1D20] p-8">
+    <div className="flex min-h-screen items-center justify-center bg-[#111827] px-4 text-[#FFFFFF]">
+      <div className="w-full max-w-md rounded-2xl border border-[#1F2937] bg-[#1F2937] p-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C8FF48] text-[#111315]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0052CC] text-white">
             <Lock className="h-5 w-5" />
           </div>
           <div>
             <h1 className="font-heading text-xl font-bold">SoftZoof Admin</h1>
-            <p className="font-mono text-xs text-[#777B7B]">
+            <p className="font-mono text-xs text-[#4B5563]">
               Authorized Studio Access Only
             </p>
           </div>
@@ -79,7 +79,7 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@softzoof.com"
-              className="border-[#272B30] bg-[#111315] text-[#F7F7F2] placeholder:text-[#777B7B]"
+              className="border-[#1F2937] bg-[#111827] text-[#FFFFFF] placeholder:text-[#4B5563]"
             />
           </div>
 
@@ -94,7 +94,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="border-[#272B30] bg-[#111315] text-[#F7F7F2] placeholder:text-[#777B7B]"
+              className="border-[#1F2937] bg-[#111827] text-[#FFFFFF] placeholder:text-[#4B5563]"
             />
           </div>
 
@@ -115,7 +115,7 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <Link href="/" className="text-xs text-[#A4A9AD] hover:text-[#C8FF48]">
+          <Link href="/" className="text-xs text-[#A4A9AD] hover:text-[#93C5FD]">
             ← Return to Public Website
           </Link>
         </div>
